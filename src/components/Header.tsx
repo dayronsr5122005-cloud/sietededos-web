@@ -7,7 +7,7 @@ import { MotionToggle } from './MotionToggle'
 
 type Props = { onHome: boolean }
 
-const menuColors = ['bg-sky', 'bg-rose', 'bg-sun', 'bg-mint', 'bg-tangerine']
+const menuColors = ['bg-sky', 'bg-rose', 'bg-sun', 'bg-mint', 'bg-tangerine', 'bg-lavender']
 
 export function Header({ onHome }: Props) {
   const [hidden, setHidden] = useState(false)
@@ -138,31 +138,28 @@ export function Header({ onHome }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label="Menú"
-        className="invisible fixed inset-0 z-40 flex flex-col overflow-y-auto pt-[var(--header-h)] opacity-0 lg:hidden"
+        className="invisible fixed inset-x-0 top-0 z-40 flex h-dvh flex-col overflow-y-auto bg-ink pt-[var(--header-h)] opacity-0 lg:hidden"
         inert={!open}
       >
-        <div className="absolute inset-0 -z-10 flex flex-col">
-          {menuColors.map((c) => (
-            <div key={c} className={`menu-band flex-1 ${c}`} />
-          ))}
-        </div>
         <nav aria-label="Menú móvil" className="flex flex-1 flex-col">
+          {/* Cada enlace es su propia franja de color, todas del mismo alto */}
           <ul className="flex flex-1 flex-col">
-            {[...visibleNav(), { id: 'contacto', label: 'Contacto' }].map((n) => (
-              <li key={n.id} className="flex flex-1 items-center">
+            {[...visibleNav(), { id: 'contacto', label: 'Contacto' }].map((n, i) => (
+              <li key={n.id} className={`menu-band flex min-h-16 flex-1 ${menuColors[i % menuColors.length]}`}>
                 <a
                   href={`#${n.id}`}
                   onClick={close}
-                  className="menu-link display flex w-full items-center justify-between px-6 py-3 text-[clamp(38px,10vw,64px)]"
+                  className="menu-link display flex w-full items-center justify-between gap-4 px-6 text-[clamp(32px,9.5vw,60px)]"
                 >
                   <b>{n.label}</b>
-                  <ArrowUpRight className="size-8" />
+                  <ArrowUpRight className="size-8 shrink-0" />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="menu-link px-6 pb-8 pt-2">
+        {/* Espacio abajo para la etiqueta de Netlify y la barra del navegador del móvil */}
+        <div className="menu-link flex items-center px-6 pb-[calc(env(safe-area-inset-bottom)+84px)] pt-5">
           <MotionToggle className="inline-flex bg-paper" />
         </div>
       </div>
