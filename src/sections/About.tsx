@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useRef } from 'react'
 import { gsap, MQ, ScrollTrigger, useGsap } from '../lib/gsap'
 import { Words } from '../components/Words'
@@ -134,7 +135,7 @@ export function About() {
   return (
     <section ref={root} id="asociacion" aria-labelledby="about-title" className="relative bg-paper">
       {/* 1 · Qué es */}
-      <div data-bg={palette.sky} className="mx-auto max-w-[1240px] px-5 pb-24 pt-28 max-md:pb-14 max-md:pt-16 md:px-10 md:pb-36 md:pt-40">
+      <div data-bg={palette.sky} style={{ '--block-bg': palette.sky } as CSSProperties} className="mx-auto max-w-[1240px] px-5 pb-24 pt-28 max-md:pb-14 max-md:pt-16 md:px-10 md:pb-36 md:pt-40">
         <h2 id="about-title" className="rise display text-[clamp(40px,6.4vw,96px)]">
           ¿Qué es <b>Siete</b> de <b>Dos</b>?
         </h2>
@@ -161,7 +162,7 @@ export function About() {
       </div>
 
       {/* 3 · Manifiesto */}
-      <div data-bg={palette.rose} className="mx-auto max-w-[1240px] px-5 py-28 max-md:py-16 md:px-10 md:py-40">
+      <div data-bg={palette.rose} style={{ '--block-bg': palette.rose } as CSSProperties} className="mx-auto max-w-[1240px] px-5 py-28 max-md:py-16 md:px-10 md:py-40">
         <p className="mb-8 text-[clamp(40px,5vw,72px)] font-extrabold tracking-[-0.06em] max-md:mb-4 max-md:text-[34px]" aria-hidden="true">7/2</p>
         <blockquote className="reveal-words display max-w-[22ch] text-[clamp(32px,5.2vw,80px)] font-semibold max-md:text-[28px]">
           <Words parts={['Entendemos la cultura no como algo que se consume, sino como algo que se', { b: 'construye' }, 'colectivamente.']} />
@@ -169,7 +170,7 @@ export function About() {
       </div>
 
       {/* 4 · Valores + islas */}
-      <div data-bg={palette.sun} className="mx-auto max-w-[1240px] px-5 pb-28 max-md:pb-16 md:px-10 md:pb-40">
+      <div data-bg={palette.sun} style={{ '--block-bg': palette.sun } as CSSProperties} className="mx-auto max-w-[1240px] px-5 pb-28 max-md:pb-16 md:px-10 md:pb-40">
         <ul className="values grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {values.map((v, i) => (
             <li

@@ -158,4 +158,10 @@ html.motion-reduced {
   & .cursor-dot {
     display: none;
   }
+  /* Sin animaciones el fondo no cambia con el scroll: cada bloque lleva su color fijo, a todo el ancho */
+  & [data-bg] {
+    background: var(--block-bg);
+    box-shadow: 0 0 0 100vmax var(--block-bg);
+    clip-path: inset(0 -100vmax);
+  }
 }
