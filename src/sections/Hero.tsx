@@ -19,6 +19,12 @@ const backCards = [
   { word: 'Arte', bg: 'bg-tangerine', text: 'text-ink', rest: { x: 3, y: -1, r: -1 }, open: { x: -56, y: -46, r: -8 } },
 ]
 
+/** Órbita alrededor de las tarjetas (unidades del viewBox 400×400). Subida para no pasar por «Te contamos quiénes somos». */
+const ORBIT = { rx: 184, ry: 62, cy: 168, tilt: -14 }
+/** Media elipse: la de arriba (delante) o la de abajo (detrás). */
+const orbitArc = (front: boolean) =>
+  `M ${200 - ORBIT.rx} ${ORBIT.cy} A ${ORBIT.rx} ${ORBIT.ry} 0 0 ${front ? 1 : 0} ${200 + ORBIT.rx} ${ORBIT.cy}`
+
 export function Hero() {
   const next = nextSection()
   const root = useRef<HTMLElement>(null)
@@ -74,14 +80,21 @@ export function Hero() {
           }),
       })
 
-      const moon = q('.hero-moon')[0]
+      // El punto recorre la órbita: por delante en la mitad de arriba y por detrás en la de abajo
+      const moonFront = q('.hero-moon-front')[0]
+      const moonBack = q('.hero-moon-back')[0]
       const orbit = { a: 0 }
       gsap.to(orbit, {
         a: Math.PI * 2,
         duration: 14,
         ease: 'none',
         repeat: -1,
-        onUpdate: () => gsap.set(moon, { attr: { cx: 200 + 196 * Math.cos(orbit.a), cy: 200 + 64 * Math.sin(orbit.a) } }),
+        onUpdate: () => {
+          const s = Math.sin(orbit.a)
+          const attr = { cx: 200 + ORBIT.rx * Math.cos(orbit.a), cy: ORBIT.cy + ORBIT.ry * s }
+          gsap.set(moonFront, { attr, autoAlpha: s <= 0 ? 1 : 0 })
+          gsap.set(moonBack, { attr, autoAlpha: s > 0 ? 1 : 0 })
+        },
       })
       const intro = gsap.timeline({ delay: 0.15 })
       intro
@@ -160,13 +173,14 @@ export function Hero() {
 
         {/* Composición 7/2 */}
         <div className="hero-stage relative mx-auto grid aspect-square w-full max-w-[560px] place-items-center [perspective:1200px] lg:max-w-none">
-          <svg className="hero-orbit pointer-events-none absolute inset-[-6%] z-20 overflow-visible" viewBox="0 0 400 400" aria-hidden="true">
-            <g transform="rotate(-18 200 200)">
-              <ellipse cx="200" cy="200" rx="196" ry="64" fill="none" stroke="#fff" strokeWidth="3" />
-              <circle className="hero-moon" cx="396" cy="200" r="9" fill="#fff" />
+          {/* Órbita en dos mitades: la de abajo pasa por detrás de las tarjetas y la de arriba por delante */}
+          <svg className="hero-orbit pointer-events-none absolute inset-[-6%] z-0 overflow-visible" viewBox="0 0 400 400" aria-hidden="true">
+            <g transform={`rotate(${ORBIT.tilt} 200 200)`}>
+              <path d={orbitArc(false)} fill="none" stroke="#fff" strokeWidth="3" />
+              <circle className="hero-moon-back" cx={200 + ORBIT.rx} cy={ORBIT.cy} r="9" fill="#fff" />
             </g>
           </svg>
-          <div className="hero-tilt relative grid h-full w-full place-items-center [transform-style:preserve-3d]">
+          <div className="hero-tilt relative z-10 grid h-full w-full place-items-center [transform-style:preserve-3d]">
             {backCards.map((c) => (
               <div key={c.word} className="hero-float pointer-events-none absolute inset-0 grid place-items-center">
               <div
@@ -199,6 +213,12 @@ export function Hero() {
             </a>
             </div>
           </div>
+          <svg className="hero-orbit pointer-events-none absolute inset-[-6%] z-20 overflow-visible" viewBox="0 0 400 400" aria-hidden="true">
+            <g transform={`rotate(${ORBIT.tilt} 200 200)`}>
+              <path d={orbitArc(true)} fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+              <circle className="hero-moon-front" cx={200 + ORBIT.rx} cy={ORBIT.cy} r="9" fill="#fff" />
+            </g>
+          </svg>
         </div>
       </div>
 
