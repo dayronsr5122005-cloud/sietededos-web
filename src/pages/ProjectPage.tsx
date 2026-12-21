@@ -18,6 +18,18 @@ const bg: Record<string, string> = {
   lavender: 'bg-lavender',
 }
 
+/** Título de la descripción: «La idea» por defecto; la última palabra en negrita */
+function IdeaTitle({ text }: { text?: string }) {
+  const words = (text || 'La idea').split(/\s+/)
+  const last = words.pop()
+  return (
+    <h2 className="display text-[clamp(32px,3.6vw,52px)]">
+      {words.length > 0 && `${words.join(' ')} `}
+      <b>{last}</b>
+    </h2>
+  )
+}
+
 export function ProjectPage({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null)
 
@@ -32,8 +44,14 @@ export function ProjectPage({ project }: { project: Project }) {
         gsap.from(q('.pp-art'), { scale: 0.6, rotation: -40, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: 0.4 })
         gsap.from(q('.pp-cover'), { scale: 0.85, rotation: -6, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: 0.4 })
         gsap.to(q('.pp-cover'), { rotation: 4, yPercent: 8, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
-        gsap.to(q('.pp-art'), { rotation: 90, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
         q('.pp-rise').forEach((el) => gsap.from(el, { y: 60, autoAlpha: 0, scrollTrigger: { trigger: el, start: 'top 88%' } }))
+      })
+      mm.add(MQ.desktop, () => {
+        gsap.fromTo(q('.pp-art'), { rotation: 0 }, { rotation: 90, ease: 'none', immediateRender: false, scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      })
+      // Móvil: la cabecera es corta, así que la pintadera gira más mientras sale de pantalla
+      mm.add(MQ.mobile, () => {
+        gsap.fromTo(q('.pp-art'), { rotation: 0 }, { rotation: 180, ease: 'none', immediateRender: false, scrollTrigger: { trigger: q('header')[0], start: 'top top', end: 'bottom top', scrub: 0.4 } })
       })
     },
     [project.slug],
@@ -88,10 +106,8 @@ export function ProjectPage({ project }: { project: Project }) {
         )}
         <div className={`${project.sample ? 'mt-16' : ''} grid gap-14 lg:grid-cols-[1.3fr_1fr]`}>
           <div className="pp-rise">
-            <h2 className="display text-[clamp(32px,3.6vw,52px)]">
-              La <b>idea</b>
-            </h2>
-            <p className="mt-6 max-w-[56ch] text-[clamp(18px,1.5vw,21px)] leading-relaxed">{project.intro}</p>
+            {project.showIdeaTitle !== false && <IdeaTitle text={project.ideaTitle} />}
+            <p className={`${project.showIdeaTitle !== false ? 'mt-6' : ''} max-w-[56ch] text-[clamp(18px,1.5vw,21px)] leading-relaxed`}>{project.intro}</p>
             {project.goals.length > 0 && (
               <>
                 <h3 className="mt-12 text-[14px] font-bold uppercase">Qué queremos hacer</h3>

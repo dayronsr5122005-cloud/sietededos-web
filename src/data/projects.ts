@@ -19,6 +19,9 @@ export type Project = {
   status: string
   /** Pintadera de la tarjeta */
   art: Pintadera
+  /** Título de la descripción («La idea») y si se muestra */
+  ideaTitle?: string
+  showIdeaTitle?: boolean
   /** Imagen principal, fotos y vídeo (YouTube o Vimeo), desde el panel */
   cover?: Img
   gallery?: Img[]

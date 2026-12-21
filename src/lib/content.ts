@@ -19,7 +19,7 @@ const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined)?.tri
 const QUERY = `{
   "ajustes": *[_id == "ajustes"][0],
   "proyectos": *[_type == "proyecto" && defined(slug.current)] | order(orden asc, _createdAt asc){
-    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, pintadera, forma, video,
+    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, pintadera, forma, video, ideaTitulo, ideaMostrar,
     "portada": select(defined(portada.asset) => portada{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }),
     "galeria": galeria[defined(asset)]{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }
   },
@@ -49,6 +49,8 @@ type Proyecto = {
   disciplinas?: string[]
   color?: ColorName
   pintadera?: string
+  ideaTitulo?: string
+  ideaMostrar?: boolean
   forma?: string
   video?: string
   portada?: Img | null
@@ -108,6 +110,8 @@ function apply({ ajustes, proyectos, noticias }: { ajustes: Ajustes | null; proy
       kind: p.tipo ?? '',
       summary: p.resumen ?? '',
       intro: p.descripcion ?? '',
+      ideaTitle: p.ideaTitulo?.trim() || undefined,
+      showIdeaTitle: p.ideaMostrar !== false,
       goals: p.objetivos ?? [],
       disciplines: p.disciplinas ?? [],
       color: p.color && COLORS.includes(p.color) ? p.color : COLORS[i % COLORS.length],
