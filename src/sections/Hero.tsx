@@ -13,10 +13,10 @@ const nextSection = () => (sections.asociacion ? '#asociacion' : sections.lineas
  * x/y en % del tamaño de la tarjeta, r en grados.
  */
 const backCards = [
-  { word: 'Proyectos', bg: 'bg-lavender', text: 'text-paper', rest: { x: 22, y: -7, r: 16 }, open: { x: 66, y: 44, r: 13 } },
-  { word: 'Comunidad', bg: 'bg-mint', text: 'text-ink', rest: { x: 15, y: -5, r: 10 }, open: { x: -62, y: 40, r: -11 } },
-  { word: 'Creatividad', bg: 'bg-sun', text: 'text-ink', rest: { x: 8, y: -3, r: 4 }, open: { x: 58, y: -44, r: 8 } },
-  { word: 'Arte', bg: 'bg-tangerine', text: 'text-ink', rest: { x: 3, y: -1, r: -1 }, open: { x: -56, y: -46, r: -8 } },
+  { word: 'Proyectos', bg: 'bg-lavender', text: 'text-paper', rest: { x: 22, y: -7, r: 16 }, open: { x: 66, y: 44, r: 13 }, mobileR: -7, z: 'z-[1] max-lg:z-[2]' },
+  { word: 'Comunidad', bg: 'bg-mint', text: 'text-ink', rest: { x: 15, y: -5, r: 10 }, open: { x: -62, y: 40, r: -11 }, mobileR: 7, z: 'z-[2] max-lg:z-[1]' },
+  { word: 'Creatividad', bg: 'bg-sun', text: 'text-ink', rest: { x: 8, y: -3, r: 4 }, open: { x: 58, y: -44, r: 8 }, z: 'z-[3]' },
+  { word: 'Arte', bg: 'bg-tangerine', text: 'text-ink', rest: { x: 3, y: -1, r: -1 }, open: { x: -56, y: -46, r: -8 }, z: 'z-[4]' },
 ]
 
 /** Órbita alrededor de las tarjetas (unidades del viewBox 400×400). Subida para no pasar por «Te contamos quiénes somos». */
@@ -44,7 +44,12 @@ export function Hero() {
         tl.fromTo(
           q('.hero-card')[i],
           { xPercent: c.rest.x, yPercent: c.rest.y, rotation: c.rest.r },
-          { xPercent: c.rest.x + (c.open.x - c.rest.x) * amount, yPercent: c.rest.y + (c.open.y - c.rest.y) * amount, rotation: c.open.r },
+          {
+            xPercent: c.rest.x + (c.open.x - c.rest.x) * amount,
+            yPercent: c.rest.y + (c.open.y - c.rest.y) * amount,
+            // En móvil las de abajo se inclinan al revés para no taparse las palabras
+            rotation: amount < 1 && 'mobileR' in c ? c.mobileR : c.open.r,
+          },
           i * 0.06,
         )
         tl.fromTo(q('.hero-word')[i], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.45 }, 0.35 + i * 0.08)
@@ -173,7 +178,7 @@ export function Hero() {
         </div>
 
         {/* Composición 7/2 */}
-        <div className="hero-stage relative mx-auto grid aspect-square w-full max-w-[560px] place-items-center [perspective:1200px] lg:max-w-none">
+        <div className="hero-stage relative mx-auto mt-10 grid aspect-square w-full max-w-[560px] place-items-center [perspective:1200px] lg:mt-0 lg:max-w-none">
           {/* Órbita en dos mitades: la de abajo pasa por detrás de las tarjetas y la de arriba por delante */}
           <svg className="hero-orbit pointer-events-none absolute inset-[-6%] z-0 overflow-visible" viewBox="0 0 400 400" aria-hidden="true">
             <g transform={`rotate(${ORBIT.tilt} 200 200)`}>
@@ -183,20 +188,22 @@ export function Hero() {
           </svg>
           <div className="hero-tilt relative z-10 grid h-full w-full place-items-center [transform-style:preserve-3d]">
             {backCards.map((c) => (
-              <div key={c.word} className="hero-float pointer-events-none absolute inset-0 grid place-items-center">
+              // En móvil «Proyectos» pasa por encima de «Comunidad» para que se lean las dos palabras
+              <div key={c.word} className={`hero-float pointer-events-none absolute inset-0 grid place-items-center ${c.z}`}>
               <div
-                className={`hero-card hero-deal absolute w-[clamp(180px,42vw,260px)] lg:w-[clamp(200px,19vw,320px)] aspect-[3/4] rounded-[clamp(18px,2vw,28px)] ${c.bg} ${c.text} shadow-[0_24px_60px_-28px_rgba(16,16,16,.45)] [container-type:inline-size]`}
+                className={`hero-card hero-deal absolute w-[clamp(160px,44vw,260px)] lg:w-[clamp(200px,19vw,320px)] aspect-[3/4] rounded-[clamp(18px,2vw,28px)] ${c.bg} ${c.text} shadow-[0_24px_60px_-28px_rgba(16,16,16,.45)] [container-type:inline-size]`}
                 aria-hidden="true"
               >
-                <span className={`hero-word display absolute left-[8%] text-[12.5cqw] font-extrabold ${c.open.y > 0 ? 'bottom-[7%]' : 'top-[7%]'}`}>{c.word}</span>
-                <span className={`absolute right-[8%] text-[6cqw] font-semibold opacity-60 ${c.open.y > 0 ? 'top-[7%]' : 'bottom-[7%]'}`}>7/2</span>
+                {/* En móvil la palabra va en la esquina que queda al descubierto al abrir las tarjetas */}
+                <span className={`hero-word display absolute text-[12.5cqw] font-extrabold left-[8%] ${c.open.x > 0 ? 'max-lg:left-auto max-lg:right-[8%] max-lg:text-right' : ''} ${c.open.y > 0 ? 'bottom-[7%]' : 'top-[7%]'}`}>{c.word}</span>
+                <span className={`absolute text-[6cqw] font-semibold opacity-60 right-[8%] ${c.open.x > 0 ? 'max-lg:right-auto max-lg:left-[8%]' : ''} ${c.open.y > 0 ? 'top-[7%]' : 'bottom-[7%]'}`}>7/2</span>
               </div>
               </div>
             ))}
-            <div className="hero-float pointer-events-none absolute inset-0 grid place-items-center">
+            <div className="hero-float pointer-events-none absolute inset-0 z-[5] grid place-items-center">
             <a
               href={next}
-              className="hero-front hero-deal group pointer-events-auto absolute flex w-[clamp(180px,42vw,260px)] lg:w-[clamp(200px,19vw,320px)] aspect-[3/4] flex-col justify-between rounded-[clamp(18px,2vw,28px)] bg-rose p-[7%] shadow-[0_30px_70px_-25px_rgba(16,16,16,.55)] [container-type:inline-size]"
+              className="hero-front hero-deal group pointer-events-auto absolute flex w-[clamp(160px,44vw,260px)] lg:w-[clamp(200px,19vw,320px)] aspect-[3/4] flex-col justify-between rounded-[clamp(18px,2vw,28px)] bg-rose p-[7%] shadow-[0_30px_70px_-25px_rgba(16,16,16,.55)] [container-type:inline-size]"
               aria-label="Siete de Dos: te contamos quiénes somos"
               data-cursor="big"
             >
