@@ -1,4 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { PINTADERAS } from '../src/components/ProjectArt'
+import { PintaderaInput } from './PintaderaInput'
 
 /** Opciones compartidas con la web */
 const colores = [
@@ -103,12 +105,15 @@ export const proyecto = defineType({
     defineField({ name: 'disciplinas', title: 'Disciplinas', type: 'array', of: [defineArrayMember({ type: 'string' })], options: { list: disciplinas } }),
     defineField({ name: 'color', title: 'Color de la tarjeta', type: 'string', options: { list: colores, layout: 'radio', direction: 'horizontal' }, initialValue: 'sky' }),
     defineField({
-      name: 'forma',
-      title: 'Dibujo de la tarjeta',
+      name: 'pintadera',
+      title: 'Pintadera de la tarjeta',
+      description: 'Sello geométrico inspirado en las pintaderas canarias. Sale en la tarjeta y en la página del proyecto si no hay imagen principal.',
       type: 'string',
-      options: { list: [{ title: 'Círculos', value: 'lens' }, { title: 'Ondas', value: 'layers' }, { title: 'Cuadrícula', value: 'grid' }, { title: 'Archivo', value: 'archive' }], layout: 'radio', direction: 'horizontal' },
-      initialValue: 'lens',
+      options: { list: PINTADERAS },
+      components: { input: PintaderaInput },
     }),
+    // Campo antiguo («Dibujo de la tarjeta»): se oculta y la web lo traduce a una pintadera
+    defineField({ name: 'forma', title: 'Dibujo antiguo', type: 'string', hidden: true }),
     imagen('portada', 'Imagen principal', 'Sale en la tarjeta del proyecto y arriba en su página. Sustituye al dibujo.'),
     defineField({
       name: 'galeria',

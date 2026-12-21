@@ -10,6 +10,7 @@ import { projects, type Project } from '../data/projects'
 import { news, type NewsItem, type NewsCategory } from '../data/news'
 import { sections } from '../data/sections'
 import { site, socials, type ColorName } from '../data/site'
+import { OLD_ARTS, PINTADERAS, type Pintadera } from '../components/ProjectArt'
 import { isSafeImg, videoEmbed, type Img } from './media'
 
 const projectId = (import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined)?.trim() ?? ''
@@ -18,7 +19,7 @@ const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined)?.tri
 const QUERY = `{
   "ajustes": *[_id == "ajustes"][0],
   "proyectos": *[_type == "proyecto" && defined(slug.current)] | order(orden asc, _createdAt asc){
-    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, forma, video,
+    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, pintadera, forma, video,
     "portada": select(defined(portada.asset) => portada{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }),
     "galeria": galeria[defined(asset)]{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }
   },
@@ -47,7 +48,8 @@ type Proyecto = {
   objetivos?: string[]
   disciplinas?: string[]
   color?: ColorName
-  forma?: Project['art']
+  pintadera?: string
+  forma?: string
   video?: string
   portada?: Img | null
   galeria?: Img[] | null
@@ -55,7 +57,8 @@ type Proyecto = {
 type Noticia = { _id: string; categoria: NewsCategory; titulo: string; fecha?: string; resumen?: string; texto?: string; imagen?: Img | null }
 
 const COLORS: ColorName[] = ['sky', 'rose', 'sun', 'mint', 'tangerine', 'lavender']
-const ARTS: Project['art'][] = ['lens', 'layers', 'grid', 'archive']
+const ARTS = PINTADERAS.map((x) => x.value)
+const pickArt = (v?: string) => (v && ARTS.includes(v as Pintadera) ? (v as Pintadera) : v ? OLD_ARTS[v] : undefined)
 
 const fmtDate = (iso?: string) => {
   if (!iso) return ''
@@ -109,7 +112,7 @@ function apply({ ajustes, proyectos, noticias }: { ajustes: Ajustes | null; proy
       disciplines: p.disciplinas ?? [],
       color: p.color && COLORS.includes(p.color) ? p.color : COLORS[i % COLORS.length],
       status: p.estado ?? '',
-      art: p.forma && ARTS.includes(p.forma) ? p.forma : ARTS[i % ARTS.length],
+      art: pickArt(p.pintadera) ?? pickArt(p.forma) ?? ARTS[i % ARTS.length],
       cover: isSafeImg(p.portada) ? p.portada : undefined,
       gallery: (p.galeria ?? []).filter(isSafeImg),
       video: videoEmbed(p.video) ? p.video : undefined,

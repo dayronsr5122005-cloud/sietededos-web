@@ -1,5 +1,6 @@
 import type { ColorName } from './site'
 import type { Img } from '../lib/media'
+import type { Pintadera } from '../components/ProjectArt'
 
 /**
  * Proyectos de la portada y sus páginas individuales.
@@ -16,7 +17,8 @@ export type Project = {
   disciplines: string[]
   color: ColorName
   status: string
-  art: 'lens' | 'layers' | 'grid' | 'archive'
+  /** Pintadera de la tarjeta */
+  art: Pintadera
   /** Imagen principal, fotos y vídeo (YouTube o Vimeo), desde el panel */
   cover?: Img
   gallery?: Img[]
@@ -38,7 +40,7 @@ export const projects: Project[] = [
     color: 'sky',
     status: 'Ejemplo',
     sample: true,
-    art: 'lens',
+    art: 'sol',
   },
   {
     slug: 'ejemplo-2',
@@ -52,7 +54,7 @@ export const projects: Project[] = [
     color: 'rose',
     status: 'Ejemplo',
     sample: true,
-    art: 'layers',
+    art: 'triangulos',
   },
   {
     slug: 'ejemplo-3',
@@ -66,7 +68,7 @@ export const projects: Project[] = [
     color: 'sun',
     status: 'Ejemplo',
     sample: true,
-    art: 'grid',
+    art: 'espiral',
   },
 ]
 
