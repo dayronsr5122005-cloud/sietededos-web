@@ -20,9 +20,6 @@ const bg: Record<string, string> = {
 
 export function ProjectPage({ project }: { project: Project }) {
   const root = useRef<HTMLElement>(null)
-  const idx = projects.findIndex((p) => p.slug === project.slug)
-  const prev = projects[(idx - 1 + projects.length) % projects.length]
-  const next = projects[(idx + 1) % projects.length]
 
   useGsap(
     root,
@@ -46,7 +43,7 @@ export function ProjectPage({ project }: { project: Project }) {
     <article ref={root} aria-labelledby="pp-title">
       <header className={`relative overflow-hidden ${bg[project.color]} pb-16 pt-[calc(var(--header-h)+48px)] md:pb-24`}>
         <div className="mx-auto grid max-w-[1240px] items-end gap-10 px-5 md:px-10 lg:grid-cols-[1.4fr_1fr]">
-          <div>
+          <div className="@container min-w-0">
             <a href="#proyectos" className="pp-fade mb-10 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline">
               <ArrowLeft /> Todos los proyectos
             </a>
@@ -54,9 +51,14 @@ export function ProjectPage({ project }: { project: Project }) {
               {project.status && <span className="rounded-full border-2 border-ink px-3 py-1 text-[13px] font-bold uppercase">{project.status}</span>}
               <span className="text-[15px] font-semibold uppercase">{project.kind}</span>
             </div>
-            <h1 id="pp-title" className="display mt-6 text-[clamp(48px,7vw,116px)] italic">
-              {project.title.split(' ').map((w) => (
-                <span key={w} className="pp-line block overflow-hidden pb-[0.04em]">
+            <h1
+              id="pp-title"
+              className="display mt-6 italic"
+              // La palabra más larga cabe siempre en la columna (sin cortar la última letra)
+              style={{ fontSize: `min(clamp(48px, 7vw, 116px), calc(100cqw / ${(Math.max(...project.title.split(' ').map((w) => w.length)) * 0.78 + 0.3).toFixed(2)}))` }}
+            >
+              {project.title.split(' ').map((w, i) => (
+                <span key={`${w}-${i}`} className="pp-line block overflow-hidden pb-[0.04em] pr-[0.12em]">
                   <b className="block">{w}</b>
                 </span>
               ))}
@@ -142,24 +144,7 @@ export function ProjectPage({ project }: { project: Project }) {
         )}
       </div>
 
-      <nav aria-label="Otros proyectos" className="grid border-t-2 border-ink md:grid-cols-2">
-        <a href={projectHref(prev.slug)} className={`group flex min-h-40 flex-col justify-between gap-6 ${bg[prev.color]} p-6 md:p-10`} data-cursor="big">
-          <span className="inline-flex items-center gap-2 text-[14px] font-bold uppercase">
-            <ArrowLeft /> Anterior
-          </span>
-          <span className="display text-[clamp(32px,4vw,56px)] italic transition-transform duration-500 group-hover:translate-x-2">
-            <b>{prev.title}</b>
-          </span>
-        </a>
-        <a href={projectHref(next.slug)} className={`group flex min-h-40 flex-col justify-between gap-6 ${bg[next.color]} p-6 text-right md:p-10`} data-cursor="big">
-          <span className="inline-flex items-center justify-end gap-2 text-[14px] font-bold uppercase">
-            Siguiente <ArrowRight />
-          </span>
-          <span className="display text-[clamp(32px,4vw,56px)] italic transition-transform duration-500 group-hover:-translate-x-2">
-            <b>{next.title}</b>
-          </span>
-        </a>
-      </nav>
+      <MoreProjects current={project} />
     </article>
   )
 }
@@ -199,5 +184,59 @@ function ProjectMedia({ project }: { project: Project }) {
         </ul>
       )}
     </section>
+  )
+}
+
+/** Navegación a otros proyectos, como tarjetas dentro de la página (no pegada al pie). */
+function MoreProjects({ current }: { current: Project }) {
+  const n = projects.length
+  if (n < 2) return null
+  const idx = Math.max(0, projects.findIndex((p) => p.slug === current.slug))
+  const next = projects[(idx + 1) % n]
+  const prev = projects[(idx - 1 + n) % n]
+  const items: { p: Project; dir: 'prev' | 'next' }[] = n === 2 ? [{ p: next, dir: 'next' }] : [{ p: prev, dir: 'prev' }, { p: next, dir: 'next' }]
+
+  return (
+    <nav aria-label="Otros proyectos" className="mx-auto max-w-[1240px] px-5 pb-24 md:px-10 md:pb-32">
+      <div className="flex items-end justify-between gap-4 border-t-2 border-ink pt-8">
+        <h2 className="display text-[clamp(28px,3vw,44px)]">
+          Más <b>proyectos</b>
+        </h2>
+        <a href="#proyectos" className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline-offset-4 hover:underline">
+          Ver todos <ArrowRight />
+        </a>
+      </div>
+      <ul className={`mt-8 grid gap-5 ${items.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {items.map(({ p, dir }) => (
+          <li key={dir}>
+            <a
+              href={projectHref(p.slug)}
+              data-cursor="big"
+              className={`group flex h-full min-h-56 flex-col justify-between gap-8 rounded-[26px] border-2 border-ink ${bg[p.color]} p-6 transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_8px_0_0_#101010] md:p-8`}
+            >
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-[13px] font-bold uppercase tracking-wide">{dir === 'prev' ? 'Anterior' : 'Siguiente'}</span>
+                <span className={`grid size-12 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 ${dir === 'prev' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`}>
+                  {dir === 'prev' ? <ArrowLeft /> : <ArrowRight />}
+                </span>
+              </div>
+              <div className="flex items-end justify-between gap-5">
+                <div className="min-w-0">
+                  {p.kind && <p className="text-[14px] font-semibold uppercase">{p.kind}</p>}
+                  <p className="display mt-2 text-[clamp(30px,3.4vw,52px)] italic break-words">
+                    <b>{p.title}</b>
+                  </p>
+                </div>
+                {p.cover ? (
+                  <Photo img={p.cover} sizes="112px" fallbackAlt="" className="size-24 shrink-0 rounded-[16px] border-2 border-ink md:size-28" />
+                ) : (
+                  <ProjectArt art={p.art} className="hidden size-24 shrink-0 sm:block md:size-28" />
+                )}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
