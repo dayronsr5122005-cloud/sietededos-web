@@ -158,7 +158,7 @@ export function Header({ onHome }: Props) {
             ))}
           </ul>
         </nav>
-        {/* Espacio abajo para la etiqueta de Netlify y la barra del navegador del móvil */}
+        {/* Espacio abajo para la barra del navegador del móvil */}
         <div className="menu-link flex items-center px-6 pb-[calc(env(safe-area-inset-bottom)+84px)] pt-5">
           <MotionToggle className="inline-flex bg-paper" />
         </div>

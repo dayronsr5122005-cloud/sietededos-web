@@ -56,7 +56,7 @@ const getDocs = (): Record<LegalDoc, { title: string; color: string; body: React
         <h2>Conservación</h2>
         <p>Conservamos los datos mientras la propuesta esté en estudio y, como máximo, dos años, salvo que nos pidas antes su supresión.</p>
         <h2>Destinatarios</h2>
-        <p>No cedemos tus datos a terceros, salvo obligación legal. Las propuestas del formulario se reciben a través de Netlify, Inc., proveedor de alojamiento de la web, y el contenido se gestiona con Sanity.</p>
+        <p>No cedemos tus datos a terceros, salvo obligación legal. La web se aloja en Cloudflare, Inc. y las propuestas del formulario se guardan en Sanity (Sanity AS), donde también se gestiona el contenido de la web.</p>
         <h2>Tus derechos</h2>
         <p>
           Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {site.email || PENDIENTE}. Si
