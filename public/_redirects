@@ -1,0 +1,2 @@
+# Panel de edición (Sanity Studio): rutas como /admin/structure/... cargan admin.html
+/admin/*  /admin  200

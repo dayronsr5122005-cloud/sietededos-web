@@ -168,4 +168,21 @@ export const noticia = defineType({
   preview: { select: { title: 'titulo', subtitle: 'categoria', media: 'imagen' } },
 })
 
-export const schemaTypes = [ajustes, proyecto, noticia]
+/** Propuestas del Banco de ideas (las crea la web; solo lectura en el panel) */
+export const propuesta = defineType({
+  name: 'propuesta',
+  title: 'Propuesta',
+  type: 'document',
+  readOnly: true,
+  fields: [
+    defineField({ name: 'nombre', title: 'Nombre', type: 'string' }),
+    defineField({ name: 'correo', title: 'Correo', type: 'string' }),
+    defineField({ name: 'disciplina', title: 'Disciplina', type: 'string' }),
+    defineField({ name: 'descripcion', title: 'Propuesta', type: 'text', rows: 8 }),
+    defineField({ name: 'fecha', title: 'Recibida', type: 'datetime' }),
+  ],
+  orderings: [{ title: 'Más recientes', name: 'fecha', by: [{ field: 'fecha', direction: 'desc' }] }],
+  preview: { select: { title: 'nombre', subtitle: 'disciplina', fecha: 'fecha' } },
+})
+
+export const schemaTypes = [ajustes, proyecto, noticia, propuesta]

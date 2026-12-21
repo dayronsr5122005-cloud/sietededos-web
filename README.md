@@ -33,7 +33,7 @@ npm run preview   # sirve dist/ para probarla
 
 ## Panel de edición (Sanity)
 
-El panel está en `/admin` (por ejemplo `https://sietededos-web.netlify.app/admin`). Desde ahí se edita sin tocar código:
+El panel está en `/admin` (por ejemplo `https://sietededos-web.pages.dev/admin`). Desde ahí se edita sin tocar código:
 
 - **Ajustes de la web**: mostrar u ocultar secciones (Asociación, Líneas, Proyectos, Participa, Actualidad), email, teléfono, redes sociales y datos legales (CIF, domicilio, registro).
 - **Proyectos**: título, tipo, estado, resumen, descripción, objetivos, disciplinas, color, forma y orden.
@@ -41,16 +41,25 @@ El panel está en `/admin` (por ejemplo `https://sietededos-web.netlify.app/admi
 
 Cómo funciona:
 
-- El ID del proyecto de Sanity va en `netlify.toml` (`VITE_SANITY_PROJECT_ID`). Sin él la web usa los datos locales de `src/data/` y el panel muestra un aviso.
+- El ID del proyecto de Sanity va en `.env.production` (`VITE_SANITY_PROJECT_ID`). Sin él la web usa los datos locales de `src/data/` y el panel muestra un aviso.
 - La web lee el contenido al cargar (API pública, dataset `production`). Si no hay proyectos o noticias en el panel, se muestran los ejemplos neutros de `src/data/`.
 - Los cambios publicados en el panel aparecen en la web en un minuto aproximadamente, sin volver a desplegar.
-- En sanity.io/manage hay que añadir `https://sietededos-web.netlify.app` (y el dominio propio, si se usa) en **API → CORS origins** con "Allow credentials".
+- En sanity.io/manage hay que añadir `https://sietededos-web.pages.dev` (y el dominio propio, si se usa) en **API → CORS origins** con "Allow credentials".
 
 ## Banco de ideas: envío de propuestas
 
-**En Netlify funciona sin configurar nada:** `netlify.toml` activa Netlify Forms y las propuestas aparecen en el panel de Netlify, en *Forms → banco-de-ideas*. Desde ahí se pueden activar avisos por correo (*Forms → Form notifications*). El plan gratuito incluye 100 envíos al mes.
+**En Cloudflare Pages:** `.env.production` apunta el formulario a `/api/idea`, una función
+(`functions/api/idea.ts`) que guarda cada propuesta en Sanity. Aparecen en el panel, en
+*Propuestas recibidas*, y no son públicas (su ID empieza por `propuestas.`).
+Necesita la variable secreta `SANITY_WRITE_TOKEN` en Cloudflare Pages (*Settings → Variables and Secrets*),
+con un token de Sanity con permiso *Editor* (sanity.io/manage → API → Tokens).
 
-Fuera de Netlify:
+## Publicación
+
+Cloudflare Pages (plan gratuito, 500 compilaciones al mes): conectado al repositorio de GitHub,
+compila con `npm run build` y publica `dist`. `public/_redirects` hace que `/admin/...` cargue el panel.
+
+Sin backend:
 
 El formulario valida los datos, guarda un borrador en el navegador y **no simula ningún envío**. Mientras no haya backend, avisa de que la propuesta no se ha enviado y ofrece copiarla.
 

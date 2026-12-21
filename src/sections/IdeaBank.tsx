@@ -207,6 +207,8 @@ export function IdeaBank() {
                 </div>
               ) : (
                 <form noValidate onSubmit={onSubmit} aria-labelledby={`${uid}-legend`}>
+                  {/* Campo trampa para bots: oculto a las personas */}
+                  <input type="text" name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px opacity-0" />
                   <p id={`${uid}-legend`} className="text-[14px] font-bold uppercase">
                     Ficha de propuesta
                   </p>

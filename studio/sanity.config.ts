@@ -2,7 +2,7 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './schemas'
 
-/** ID del proyecto de Sanity: se define en netlify.toml (VITE_SANITY_PROJECT_ID). */
+/** ID del proyecto de Sanity: se define en .env.production (VITE_SANITY_PROJECT_ID). */
 export const projectId = (import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined) ?? ''
 export const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined) || 'production'
 
@@ -23,13 +23,15 @@ export default defineConfig({
             S.divider(),
             S.documentTypeListItem('proyecto').title('Proyectos'),
             S.documentTypeListItem('noticia').title('Actualidad'),
+            S.divider(),
+            S.documentTypeListItem('propuesta').title('Propuestas recibidas'),
           ]),
     }),
   ],
   schema: {
     types: schemaTypes,
     // «Ajustes» es único: no se puede crear otro desde el botón «+»
-    templates: (prev) => prev.filter((t) => t.schemaType !== 'ajustes'),
+    templates: (prev) => prev.filter((t) => !['ajustes', 'propuesta'].includes(t.schemaType)),
   },
   document: {
     actions: (prev, ctx) => (ctx.schemaType === 'ajustes' ? prev.filter((a) => !['delete', 'duplicate', 'unpublish'].includes(a.action ?? '')) : prev),
