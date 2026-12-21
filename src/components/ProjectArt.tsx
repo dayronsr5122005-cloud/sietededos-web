@@ -83,10 +83,10 @@ export function ProjectArt({ art, className = '' }: { art: Project['art']; class
         </g>
       )}
       {art === 'yaz' && (
-        <g {...line} strokeWidth="20">
-          <path d="M26 36Q46 18 50 46C54 72 74 86 100 86S146 72 150 46Q154 18 174 36" />
-          <path d="M100 86V114" />
-          <path d="M26 164Q46 182 50 154C54 128 74 114 100 114S146 128 150 154Q154 182 174 164" />
+        <g {...line} strokeWidth="22">
+          <path d="M100 16V184" />
+          <path d="M48 26Q60 20 61 40C63 66 78 80 100 80S137 66 139 40Q140 20 152 26" />
+          <path d="M48 174Q60 180 61 160C63 134 78 120 100 120S137 134 139 160Q140 180 152 174" />
         </g>
       )}
     </svg>
