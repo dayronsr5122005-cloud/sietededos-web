@@ -110,6 +110,25 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route])
 
+  // Si la altura de la página cambia después (fotos que cargan, textos del panel, fuentes...),
+  // recalcular las posiciones de las animaciones de scroll para que no se queden a medias.
+  useEffect(() => {
+    let last = document.documentElement.scrollHeight
+    let t: ReturnType<typeof setTimeout> | undefined
+    const ro = new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight
+      if (Math.abs(h - last) < 2) return
+      last = h
+      clearTimeout(t)
+      t = setTimeout(() => ScrollTrigger.refresh(), 200)
+    })
+    ro.observe(document.body)
+    return () => {
+      ro.disconnect()
+      clearTimeout(t)
+    }
+  }, [])
+
   // Tras pintar la nueva página: recalcular ScrollTrigger y continuar la transición
   useLayoutEffect(() => {
     const fn = afterSwap.current

@@ -12,12 +12,15 @@ export function Footer() {
     const q = gsap.utils.selector(root)
     const mm = gsap.matchMedia()
     mm.add(MQ.motion, () => {
+      // Animaciones de una sola vez: siempre terminan en su sitio, aunque la página cambie de altura
       gsap.from(q('.foot-logo'), {
-        yPercent: 60,
-        ease: 'none',
-        scrollTrigger: { trigger: q('.foot-logo')[0], start: 'top bottom', end: 'bottom bottom', scrub: true },
+        yPercent: 45,
+        autoAlpha: 0,
+        duration: 1.2,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: q('.foot-logo')[0], start: 'top 98%', once: true },
       })
-      gsap.from(q('.foot-col'), { y: 40, autoAlpha: 0, stagger: 0.08, scrollTrigger: { trigger: root.current, start: 'top 80%' } })
+      gsap.from(q('.foot-col'), { y: 40, autoAlpha: 0, stagger: 0.08, scrollTrigger: { trigger: root.current, start: 'top 85%', once: true } })
     })
   })
 
@@ -113,7 +116,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="foot-logo mt-20 text-center text-[clamp(64px,19.5vw,300px)]" aria-hidden="true">
+        <p className="foot-logo mt-20 text-center text-[clamp(64px,19.5vw,300px)] leading-[0.82]" aria-hidden="true">
           <Logo />
         </p>
 
