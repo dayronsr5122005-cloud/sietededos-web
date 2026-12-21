@@ -170,13 +170,13 @@ export function About() {
 
       {/* 4 · Valores + islas */}
       <div data-bg={palette.sun} className="mx-auto max-w-[1240px] px-5 pb-28 md:px-10 md:pb-40">
-        <ul className="values grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="values grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {values.map((v, i) => (
             <li
               key={v.t}
-              className={`value flex min-h-44 flex-col justify-between rounded-[22px] ${v.c} p-5 text-[19px] font-semibold leading-tight ${v.c === 'bg-lavender' || v.c === 'bg-teal' ? 'text-paper' : ''} ${i % 2 ? 'lg:translate-y-8' : ''}`}
+              className={`value flex min-h-28 flex-col justify-between gap-3 rounded-[18px] ${v.c} p-4 text-[16px] font-semibold leading-tight last:col-span-2 sm:min-h-44 sm:rounded-[22px] sm:p-5 sm:text-[19px] lg:last:col-span-1 ${v.c === 'bg-lavender' || v.c === 'bg-teal' ? 'text-paper' : ''} ${i % 2 ? 'lg:translate-y-8' : ''}`}
             >
-              <span aria-hidden="true" className="text-[15px] font-bold opacity-70">7/{i + 1}</span>
+              <span aria-hidden="true" className="text-[13px] font-bold opacity-70 sm:text-[15px]">7/{i + 1}</span>
               {v.t}
             </li>
           ))}
