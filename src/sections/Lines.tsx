@@ -51,7 +51,7 @@ const lines: Line[] = [
     more: 'Con instituciones, colectivos y entidades de todas las islas.',
     icon: <Hands />,
     base: 'bg-tangerine',
-    hover: 'group-hover:bg-rose',
+    hover: 'group-hover:bg-sky',
     shape: <path d="M14 50a36 36 0 0 1 72 0Z" />,
   },
 ]
@@ -103,11 +103,12 @@ export function Lines() {
                 <div
                   className={`relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[20px] p-6 transition-colors duration-500 xl:min-h-[300px] xl:px-8 ${l.base} ${l.hover} shadow-[0_18px_40px_-26px_rgba(16,16,16,.5)]`}
                 >
-                  <div className="flex h-full flex-col xl:skew-x-[7deg]">
+                  <div className="@container flex h-full flex-col xl:skew-x-[7deg]">
                     <p className="display text-[clamp(30px,2.6vw,40px)]">
                       <b>{l.n}</b>
                     </p>
-                    <h3 className="display mt-1 text-[clamp(26px,2.1vw,32px)]">
+                    {/* Mismo tamaño en las cuatro tarjetas y la palabra más larga («Colaboración») cabe entera */}
+                    <h3 className="display mt-1" style={{ fontSize: 'min(clamp(26px, 2.1vw, 32px), calc(100cqw / 8.2))' }}>
                       <b>{l.title}</b>
                     </h3>
                     <div className="mt-4 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">{l.icon}</div>
