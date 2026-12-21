@@ -8,7 +8,8 @@ import { site } from '../data/site'
  */
 const PENDIENTE = <mark className="rounded bg-sun px-1">pendiente de completar</mark>
 
-const docs: Record<LegalDoc, { title: string; color: string; body: ReactNode }> = {
+/** Se construye al mostrar la página, con los datos ya cargados del panel. */
+const getDocs = (): Record<LegalDoc, { title: string; color: string; body: ReactNode }> => ({
   'aviso-legal': {
     title: 'Aviso legal',
     color: 'bg-sky',
@@ -16,8 +17,8 @@ const docs: Record<LegalDoc, { title: string; color: string; body: ReactNode }> 
       <>
         <h2>Titular de la web</h2>
         <p>
-          Denominación: Asociación Siete de Dos. CIF: {PENDIENTE}. Domicilio: {PENDIENTE}, {site.location}. Inscrita en el Registro de Asociaciones de
-          Canarias con el número {PENDIENTE}. Correo de contacto: {site.email || PENDIENTE}.
+          Denominación: Asociación Siete de Dos. CIF: {site.cif || PENDIENTE}. Domicilio: {site.address || PENDIENTE}, {site.location}. Inscrita en el Registro de
+          Asociaciones de Canarias con el número {site.registry || PENDIENTE}. Correo de contacto: {site.email || PENDIENTE}.
         </p>
         <h2>Objeto</h2>
         <p>
@@ -43,7 +44,7 @@ const docs: Record<LegalDoc, { title: string; color: string; body: ReactNode }> 
       <>
         <h2>Responsable del tratamiento</h2>
         <p>
-          Asociación Siete de Dos, CIF {PENDIENTE}, con domicilio en {PENDIENTE}. Contacto: {site.email || PENDIENTE}.
+          Asociación Siete de Dos, CIF {site.cif || PENDIENTE}, con domicilio en {site.address || PENDIENTE}. Contacto: {site.email || PENDIENTE}.
         </p>
         <h2>Qué datos tratamos y para qué</h2>
         <p>
@@ -55,7 +56,7 @@ const docs: Record<LegalDoc, { title: string; color: string; body: ReactNode }> 
         <h2>Conservación</h2>
         <p>Conservamos los datos mientras la propuesta esté en estudio y, como máximo, dos años, salvo que nos pidas antes su supresión.</p>
         <h2>Destinatarios</h2>
-        <p>No cedemos tus datos a terceros, salvo obligación legal. El proveedor del formulario, cuando esté conectado, será: {PENDIENTE}.</p>
+        <p>No cedemos tus datos a terceros, salvo obligación legal. Las propuestas del formulario se reciben a través de Netlify, Inc., proveedor de alojamiento de la web, y el contenido se gestiona con Sanity.</p>
         <h2>Tus derechos</h2>
         <p>
           Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {site.email || PENDIENTE}. Si
@@ -86,10 +87,10 @@ const docs: Record<LegalDoc, { title: string; color: string; body: ReactNode }> 
       </>
     ),
   },
-}
+})
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
-  const d = docs[doc]
+  const d = getDocs()[doc]
   return (
     <article aria-labelledby="legal-title">
       <header className={`${d.color} pb-14 pt-[calc(var(--header-h)+56px)]`}>

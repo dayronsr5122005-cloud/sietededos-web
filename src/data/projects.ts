@@ -16,6 +16,8 @@ export type Project = {
   color: ColorName
   status: string
   art: 'lens' | 'layers' | 'grid' | 'archive'
+  /** Tarjeta de ejemplo (texto neutro) */
+  sample?: boolean
 }
 
 export const projects: Project[] = [
@@ -30,6 +32,7 @@ export const projects: Project[] = [
     disciplines: ['Disciplina 1', 'Disciplina 2'],
     color: 'sky',
     status: 'Ejemplo',
+    sample: true,
     art: 'lens',
   },
   {
@@ -43,6 +46,7 @@ export const projects: Project[] = [
     disciplines: ['Disciplina 1', 'Disciplina 2'],
     color: 'rose',
     status: 'Ejemplo',
+    sample: true,
     art: 'layers',
   },
   {
@@ -56,6 +60,7 @@ export const projects: Project[] = [
     disciplines: ['Disciplina 1', 'Disciplina 2'],
     color: 'sun',
     status: 'Ejemplo',
+    sample: true,
     art: 'grid',
   },
 ]

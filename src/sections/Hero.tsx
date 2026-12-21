@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight } from '../components/Icons'
 import { sections } from '../data/sections'
 
 /** Primera sección visible después de la portada (destino de «Conócenos» y de la flecha). */
-const next = sections.asociacion ? '#asociacion' : sections.lineas ? '#lineas' : '#banco-de-ideas'
+const nextSection = () => (sections.asociacion ? '#asociacion' : sections.lineas ? '#lineas' : '#banco-de-ideas')
 
 /**
  * Tarjetas de la composición 7/2.
@@ -20,6 +20,7 @@ const backCards = [
 ]
 
 export function Hero() {
+  const next = nextSection()
   const root = useRef<HTMLElement>(null)
 
   useGsap(root, () => {

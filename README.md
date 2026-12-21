@@ -31,6 +31,21 @@ npm run preview   # sirve dist/ para probarla
 - Al ocultar una sección desaparece de la portada, del menú y del pie; los botones que llevaban a ella apuntan a otra sección.
 - Para fotos o vídeos propios, sustituye los componentes `<MediaSlot>` (por ahora en las páginas de proyecto) por `<img>` o `<video>`.
 
+## Panel de edición (Sanity)
+
+El panel está en `/admin` (por ejemplo `https://sietededos-web.netlify.app/admin`). Desde ahí se edita sin tocar código:
+
+- **Ajustes de la web**: mostrar u ocultar secciones (Asociación, Líneas, Proyectos, Participa, Actualidad), email, teléfono, redes sociales y datos legales (CIF, domicilio, registro).
+- **Proyectos**: título, tipo, estado, resumen, descripción, objetivos, disciplinas, color, forma y orden.
+- **Actualidad**: noticias, convocatorias y eventos con fecha.
+
+Cómo funciona:
+
+- El ID del proyecto de Sanity va en `netlify.toml` (`VITE_SANITY_PROJECT_ID`). Sin él la web usa los datos locales de `src/data/` y el panel muestra un aviso.
+- La web lee el contenido al cargar (API pública, dataset `production`). Si no hay proyectos o noticias en el panel, se muestran los ejemplos neutros de `src/data/`.
+- Los cambios publicados en el panel aparecen en la web en un minuto aproximadamente, sin volver a desplegar.
+- En sanity.io/manage hay que añadir `https://sietededos-web.netlify.app` (y el dominio propio, si se usa) en **API → CORS origins** con "Allow credentials".
+
 ## Banco de ideas: envío de propuestas
 
 **En Netlify funciona sin configurar nada:** `netlify.toml` activa Netlify Forms y las propuestas aparecen en el panel de Netlify, en *Forms → banco-de-ideas*. Desde ahí se pueden activar avisos por correo (*Forms → Form notifications*). El plan gratuito incluye 100 envíos al mes.

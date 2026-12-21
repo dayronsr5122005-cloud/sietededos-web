@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { applyMotionClass, onMotionChange } from './lib/motion'
+import { loadContent } from './lib/content'
 
 applyMotionClass()
 
@@ -25,8 +26,11 @@ function Root() {
   return <App key={version} />
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Root />
-  </StrictMode>,
+// Primero el contenido del panel (con un tiempo máximo); luego se pinta la web.
+loadContent().finally(() =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  ),
 )

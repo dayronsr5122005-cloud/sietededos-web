@@ -47,7 +47,7 @@ export function ProjectPage({ project }: { project: Project }) {
               <ArrowLeft /> Todos los proyectos
             </a>
             <div className="pp-fade flex flex-wrap items-center gap-3">
-              <span className="rounded-full border-2 border-ink px-3 py-1 text-[13px] font-bold uppercase">{project.status}</span>
+              {project.status && <span className="rounded-full border-2 border-ink px-3 py-1 text-[13px] font-bold uppercase">{project.status}</span>}
               <span className="text-[15px] font-semibold uppercase">{project.kind}</span>
             </div>
             <h1 id="pp-title" className="display mt-6 text-[clamp(48px,7vw,116px)] italic">
@@ -64,35 +64,46 @@ export function ProjectPage({ project }: { project: Project }) {
       </header>
 
       <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-10 md:py-28">
-        <p className="pp-rise rounded-[18px] bg-bone p-5 text-[15px] leading-snug">
+        {project.sample && (
+          <p className="pp-rise rounded-[18px] bg-bone p-5 text-[15px] leading-snug">
           Página de ejemplo: así se verá cada proyecto cuando se publique.
         </p>
-        <div className="mt-16 grid gap-14 lg:grid-cols-[1.3fr_1fr]">
+
+        )}
+        <div className={`${project.sample ? 'mt-16' : ''} grid gap-14 lg:grid-cols-[1.3fr_1fr]`}>
           <div className="pp-rise">
             <h2 className="display text-[clamp(32px,3.6vw,52px)]">
               La <b>idea</b>
             </h2>
             <p className="mt-6 max-w-[56ch] text-[clamp(18px,1.5vw,21px)] leading-relaxed">{project.intro}</p>
-            <h3 className="mt-12 text-[14px] font-bold uppercase">Qué queremos hacer</h3>
-            <ul className="mt-4 grid gap-3">
-              {project.goals.map((g) => (
-                <li key={g} className="flex gap-4 border-t-2 border-ink pt-3 text-[18px] leading-snug">
-                  <span aria-hidden="true" className="font-extrabold">✳</span>
-                  {g}
-                </li>
-              ))}
-            </ul>
+            {project.goals.length > 0 && (
+              <>
+                <h3 className="mt-12 text-[14px] font-bold uppercase">Qué queremos hacer</h3>
+                <ul className="mt-4 grid gap-3">
+                  {project.goals.map((g) => (
+                    <li key={g} className="flex gap-4 border-t-2 border-ink pt-3 text-[18px] leading-snug">
+                      <span aria-hidden="true" className="font-extrabold">✳</span>
+                      {g}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
           <aside className="pp-rise">
-            <h3 className="text-[14px] font-bold uppercase">Disciplinas</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {project.disciplines.map((d) => (
-                <li key={d} className={`rounded-full ${bg[project.color]} px-4 py-2 text-[16px] font-semibold`}>
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 rounded-[22px] bg-ink p-7 text-paper">
+            {project.disciplines.length > 0 && (
+              <>
+                <h3 className="text-[14px] font-bold uppercase">Disciplinas</h3>
+                <ul className="mt-4 mb-10 flex flex-wrap gap-2">
+                  {project.disciplines.map((d) => (
+                    <li key={d} className={`rounded-full ${bg[project.color]} px-4 py-2 text-[16px] font-semibold`}>
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <div className="rounded-[22px] bg-ink p-7 text-paper">
               <p className="display text-[34px]">
                 <b>¿Te sumas?</b>
               </p>

@@ -29,6 +29,10 @@ export const site = {
   email: '',
   /** Teléfono opcional (vacío = no se muestra). */
   phone: '',
+  /** Datos legales (aviso legal y privacidad). Vacíos = «pendiente de completar». */
+  cif: '',
+  address: '',
+  registry: '',
 }
 
 /**

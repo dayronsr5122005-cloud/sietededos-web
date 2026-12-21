@@ -16,7 +16,6 @@ const cardBg: Record<string, string> = {
   ink: 'bg-ink',
 }
 
-const TOTAL = projects.length + 1 // + tarjeta «propón un proyecto»
 
 type Mode = 'wide' | 'narrow'
 
@@ -47,6 +46,7 @@ function place(d: number, mode: Mode) {
 }
 
 export function Projects() {
+  const TOTAL = projects.length + 1 // + tarjeta «propón un proyecto»
   const root = useRef<HTMLElement>(null)
   const cards = useRef<(HTMLElement | null)[]>([])
   const state = useRef({ p: 0, mode: 'wide' as Mode })
@@ -156,7 +156,9 @@ export function Projects() {
             Proyectos <b className="block">destacados</b>
           </h2>
           <p className="max-w-[32ch] text-[16px] leading-snug text-paper/70">
-            Aquí aparecerán los proyectos de Siete de Dos. Por ahora son tarjetas de ejemplo.
+            {projects.some((p) => p.sample)
+              ? 'Aquí aparecerán los proyectos de Siete de Dos. Por ahora son tarjetas de ejemplo.'
+              : 'Proyectos que estamos construyendo juntos. Pulsa una tarjeta para verlo entero.'}
           </p>
           <div className="flex items-center gap-4">
             <button
@@ -225,7 +227,7 @@ export function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="text-[14px] font-semibold uppercase tracking-wide">{p.kind}</p>
-                <span className="shrink-0 rounded-full border-2 border-ink px-3 py-1 text-[12px] font-bold uppercase">{p.status}</span>
+                {p.status && <span className="shrink-0 rounded-full border-2 border-ink px-3 py-1 text-[12px] font-bold uppercase">{p.status}</span>}
               </div>
               <h3 className="display mt-4 text-[clamp(38px,6vw,76px)] italic">
                 <b>{p.title}</b>

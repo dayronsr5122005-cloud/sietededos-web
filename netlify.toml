@@ -7,3 +7,12 @@
   NODE_VERSION = "22"
   # Activa el envío del banco de ideas a Netlify Forms
   VITE_IDEAS_NETLIFY = "true"
+  # Panel de edición: proyecto de Sanity
+  VITE_SANITY_PROJECT_ID = "n3ibj2nk"
+  VITE_SANITY_DATASET = "production"
+
+# El panel de edición (Sanity Studio) usa rutas como /admin/structure/...
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin.html"
+  status = 200
