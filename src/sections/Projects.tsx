@@ -151,7 +151,7 @@ export function Projects() {
       aria-labelledby="proj-title"
       className="on-dark relative overflow-hidden bg-ink text-paper lg:h-svh"
     >
-      <div className="mx-auto grid h-full max-w-[1440px] gap-10 px-5 py-24 md:px-10 lg:grid-cols-[minmax(300px,0.75fr)_2fr] lg:items-center lg:py-0 lg:pt-[var(--header-h)]">
+      <div className="mx-auto grid h-full max-w-[1440px] gap-10 px-5 py-24 max-md:gap-6 max-md:py-14 md:px-10 lg:grid-cols-[minmax(300px,0.75fr)_2fr] lg:items-center lg:py-0 lg:pt-[var(--header-h)]">
         <div className="proj-head flex flex-col gap-6">
           <h2 id="proj-title" className="display text-[clamp(40px,3.9vw,60px)]">
             Proyectos <b className="block">destacados</b>

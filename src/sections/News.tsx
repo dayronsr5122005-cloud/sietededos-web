@@ -43,25 +43,25 @@ export function News() {
   }, [filter])
 
   return (
-    <section ref={root} id="actualidad" aria-labelledby="news-title" className="relative bg-bone py-24 md:py-36">
+    <section ref={root} id="actualidad" aria-labelledby="news-title" className="relative bg-bone py-24 max-md:py-14 md:py-36">
       <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-        <div className="news-head flex flex-wrap items-end justify-between gap-8">
-          <h2 id="news-title" className="display text-[clamp(48px,8vw,128px)]">
+        <div className="news-head flex flex-wrap items-end justify-between gap-8 max-md:gap-3">
+          <h2 id="news-title" className="display text-[clamp(48px,8vw,128px)] max-md:text-[44px]">
             <b>Actualidad</b>
           </h2>
-          <p className="max-w-[34ch] text-[17px] leading-snug">
+          <p className="max-w-[34ch] text-[17px] leading-snug max-md:text-[15px]">
             Noticias, convocatorias, eventos, talleres, colaboraciones y novedades de los proyectos.
           </p>
         </div>
 
-        <div className="news-head mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
+        <div className="news-head mt-10 flex flex-wrap gap-2 max-md:-mx-5 max-md:mt-6 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-5 max-md:pb-1 max-md:[scrollbar-width:none]" role="group" aria-label="Filtrar por tipo">
           {(['Todo', ...categories] as const).map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setFilter(c)}
               aria-pressed={filter === c}
-              className={`min-h-11 rounded-full border-2 border-ink px-4 text-[15px] font-semibold transition-colors hover:bg-ink hover:text-paper aria-pressed:bg-ink aria-pressed:text-paper`}
+              className={`min-h-11 shrink-0 rounded-full border-2 border-ink px-4 text-[15px] font-semibold transition-colors hover:bg-ink hover:text-paper aria-pressed:bg-ink aria-pressed:text-paper`}
             >
               {c}
             </button>
@@ -77,16 +77,16 @@ export function News() {
             const color = bg[categoryColor[n.category]]
             return (
               <li key={n.id} className="news-item border-b-2 border-ink">
-                <article className="group grid gap-4 py-7 md:grid-cols-[180px_1fr_auto] md:gap-8 md:py-9">
-                  <div className="flex items-center gap-3 md:flex-col md:items-start">
+                <article className="group grid gap-4 py-7 max-md:grid-cols-[1fr_auto] max-md:gap-x-3 max-md:gap-y-2 max-md:py-5 md:grid-cols-[180px_1fr_auto] md:gap-8 md:py-9">
+                  <div className="flex items-center gap-3 max-md:col-span-2 md:flex-col md:items-start">
                     <span className={`rounded-full ${color} px-3 py-1 text-[13px] font-bold uppercase`}>{n.category}</span>
                     <span className="text-[14px] text-ink/60">{n.sample ? 'Ejemplo' : n.date}</span>
                   </div>
                   <div>
-                    <h3 className={`font-bold leading-[1.02] tracking-[-0.035em] ${i === 0 && filter === 'Todo' ? 'text-[clamp(32px,4.4vw,60px)]' : 'text-[clamp(24px,2.6vw,36px)]'}`}>
+                    <h3 className={`font-bold leading-[1.02] tracking-[-0.035em] ${i === 0 && filter === 'Todo' ? 'text-[clamp(32px,4.4vw,60px)] max-md:text-[26px]' : 'text-[clamp(24px,2.6vw,36px)] max-md:text-[21px]'}`}>
                       {n.title}
                     </h3>
-                    <p className="mt-3 max-w-[60ch] text-[17px] leading-snug text-ink/80">{n.excerpt}</p>
+                    <p className={`mt-3 max-w-[60ch] text-[17px] leading-snug text-ink/80 max-md:text-[15px] ${open ? '' : 'max-md:hidden'}`}>{n.excerpt}</p>
                     <div
                       id={`news-${n.id}`}
                       className={`grid transition-[grid-template-rows] duration-500 ease-out-soft ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
@@ -111,7 +111,7 @@ export function News() {
                     aria-expanded={open}
                     aria-controls={`news-${n.id}`}
                     aria-label={`${open ? 'Cerrar' : 'Leer'}: ${n.title}`}
-                    className={`grid size-14 place-items-center self-start rounded-full border-2 border-ink transition-all duration-500 hover:bg-ink hover:text-paper md:justify-self-end ${open ? 'rotate-45 bg-ink text-paper' : ''}`}
+                    className={`grid size-14 place-items-center self-start rounded-full max-md:size-11 border-2 border-ink transition-all duration-500 hover:bg-ink hover:text-paper md:justify-self-end ${open ? 'rotate-45 bg-ink text-paper' : ''}`}
                   >
                     <Plus />
                   </button>

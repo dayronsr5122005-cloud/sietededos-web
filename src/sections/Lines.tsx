@@ -83,37 +83,37 @@ export function Lines() {
   })
 
   return (
-    <section ref={root} id="lineas" aria-labelledby="lines-title" className="relative bg-bone py-24 md:py-32">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 md:px-10 xl:grid-cols-[300px_1fr] xl:items-center">
+    <section ref={root} id="lineas" aria-labelledby="lines-title" className="relative bg-bone py-24 max-md:py-14 md:py-32">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 max-md:gap-7 md:px-10 xl:grid-cols-[300px_1fr] xl:items-center">
         <div>
-          <h2 id="lines-title" className="line-title display text-[clamp(40px,5vw,64px)]">
+          <h2 id="lines-title" className="line-title display text-[clamp(40px,5vw,64px)] max-md:text-[34px]">
             <span className="block overflow-hidden"><span className="block">Nuestras</span></span>
             <span className="block overflow-hidden"><b className="block">líneas de</b></span>
             <span className="block overflow-hidden"><b className="block">trabajo</b></span>
           </h2>
-          <ArrowUpRight className="mt-4 size-9 rotate-90 xl:rotate-0" />
+          <ArrowUpRight className="mt-4 size-9 rotate-90 max-md:hidden xl:rotate-0" />
         </div>
 
-        <ul className="line-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0 xl:pl-6 xl:pr-8">
+        <ul className="line-grid grid gap-4 max-sm:grid-cols-2 max-sm:gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0 xl:pl-6 xl:pr-8">
           {lines.map((l, i) => (
             <li key={l.title} className="line-card relative" style={{ zIndex: 4 - i }}>
               <article
                 className={`group relative h-full origin-bottom transition-[transform,z-index] duration-500 ease-out-soft hover:z-10 hover:-translate-y-2 hover:scale-[1.05] xl:-skew-x-[7deg] xl:hover:scale-[1.07] ${i > 0 ? 'xl:-ml-3' : ''}`}
               >
                 <div
-                  className={`relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[20px] p-6 transition-colors duration-500 xl:min-h-[300px] xl:px-8 ${l.base} ${l.hover} shadow-[0_18px_40px_-26px_rgba(16,16,16,.5)]`}
+                  className={`relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[20px] p-6 max-sm:min-h-[190px] max-sm:rounded-[18px] max-sm:p-4 transition-colors duration-500 xl:min-h-[300px] xl:px-8 ${l.base} ${l.hover} shadow-[0_18px_40px_-26px_rgba(16,16,16,.5)]`}
                 >
                   <div className="@container flex h-full flex-col xl:skew-x-[7deg]">
-                    <p className="display text-[clamp(30px,2.6vw,40px)]">
+                    <p className="display text-[clamp(30px,2.6vw,40px)] max-sm:text-[24px]">
                       <b>{l.n}</b>
                     </p>
                     {/* Mismo tamaño en las cuatro tarjetas y la palabra más larga («Colaboración») cabe entera */}
                     <h3 className="display mt-1" style={{ fontSize: 'min(clamp(26px, 2.1vw, 32px), calc(100cqw / 8.2))' }}>
                       <b>{l.title}</b>
                     </h3>
-                    <div className="mt-4 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">{l.icon}</div>
-                    <p className="mt-auto pt-6 text-[17px] font-medium leading-snug">{l.text}</p>
-                    <p className="grid grid-rows-[1fr] text-[15px] leading-snug opacity-80 transition-[grid-template-rows,opacity] duration-500 ease-out-soft [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100">
+                    <div className="mt-4 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 max-sm:mt-2 max-sm:scale-90 max-sm:origin-left">{l.icon}</div>
+                    <p className="mt-auto pt-6 text-[17px] font-medium leading-snug max-sm:pt-3 max-sm:text-[15px]">{l.text}</p>
+                    <p className="grid grid-rows-[1fr] text-[15px] max-sm:hidden leading-snug opacity-80 transition-[grid-template-rows,opacity] duration-500 ease-out-soft [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100">
                       <span className="overflow-hidden pt-2">{l.more}</span>
                     </p>
                   </div>

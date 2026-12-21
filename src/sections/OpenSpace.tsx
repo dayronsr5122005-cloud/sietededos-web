@@ -67,7 +67,7 @@ export function OpenSpace() {
   })
 
   return (
-    <section ref={root} id="participa" aria-labelledby="idea-title" className="relative isolate overflow-hidden bg-mint py-28 md:py-40">
+    <section ref={root} id="participa" aria-labelledby="idea-title" className="relative isolate overflow-hidden bg-mint py-28 max-md:py-16 md:py-40">
       <div className="shape-layer pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         {shapes.map((s, i) => (
           <svg
@@ -81,14 +81,14 @@ export function OpenSpace() {
         ))}
       </div>
 
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 md:px-10 lg:grid-cols-[auto_1fr_auto] lg:gap-14">
-        <h2 id="idea-title" className="idea-title display text-[clamp(52px,8vw,120px)]">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 max-md:gap-6 md:px-10 lg:grid-cols-[auto_1fr_auto] lg:gap-14">
+        <h2 id="idea-title" className="idea-title display text-[clamp(52px,8vw,120px)] max-md:text-[44px]">
           <span className="block overflow-hidden pb-[0.05em]"><span className="block font-extrabold">¿Tienes</span></span>
           <span className="block overflow-hidden pb-[0.05em]"><span className="block font-extrabold">una idea?</span></span>
         </h2>
         <div className="idea-rest flex items-center gap-8">
           <span className="hidden h-28 w-[3px] shrink-0 bg-ink lg:block" aria-hidden="true" />
-          <p className="max-w-[36ch] text-[clamp(19px,1.6vw,23px)] leading-snug">
+          <p className="max-w-[36ch] text-[clamp(19px,1.6vw,23px)] leading-snug max-md:text-[17px]">
             Queremos conocer propuestas, colaboraciones y nuevas iniciativas que sumen a la vida cultural de Fuerteventura.
           </p>
         </div>

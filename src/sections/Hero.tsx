@@ -152,7 +152,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-sky pt-[var(--header-h)] lg:h-svh lg:min-h-[640px]"
     >
-      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pb-10 pt-10 md:px-10 lg:grid-cols-[1.05fr_1fr] lg:pb-0 lg:pt-0">
+      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pb-10 pt-10 max-md:pb-4 max-md:pt-7 md:px-10 lg:grid-cols-[1.05fr_1fr] lg:pb-0 lg:pt-0">
         <div className="hero-copy relative z-10">
           <h1 id="hero-title" className="display text-[clamp(42px,5.7vw,100px)]">
             <span className="hero-line block overflow-hidden pb-[0.06em]"><span className="block">La cultura</span></span>
@@ -160,10 +160,10 @@ export function Hero() {
             <span className="hero-line block overflow-hidden pb-[0.06em]"><b className="block">Se construye</b></span>
             <span className="hero-line block overflow-hidden pb-[0.06em]"><b className="block">juntos.</b></span>
           </h1>
-          <p className="hero-fade mt-6 max-w-[34ch] text-[clamp(18px,1.5vw,22px)] leading-snug">
+          <p className="hero-fade mt-6 max-w-[34ch] text-[clamp(18px,1.5vw,22px)] leading-snug max-md:mt-4 max-md:text-[16px]">
             Somos una asociación sociocultural que impulsa el arte, la creatividad y los proyectos colectivos en Fuerteventura.
           </p>
-          <div className="hero-fade mt-8 flex flex-wrap gap-3">
+          <div className="hero-fade mt-8 flex flex-wrap gap-3 max-md:mt-5 max-md:gap-2">
             <Button href={next}>Conócenos</Button>
             {sections.proyectos ? (
               <Button href="#proyectos" variant="outline">
@@ -178,7 +178,7 @@ export function Hero() {
         </div>
 
         {/* Composición 7/2 */}
-        <div className="hero-stage relative mx-auto mt-10 grid aspect-square w-full max-w-[560px] place-items-center [perspective:1200px] lg:mt-0 lg:max-w-none">
+        <div className="hero-stage relative mx-auto mt-10 grid aspect-square max-md:mt-6 w-full max-w-[560px] place-items-center [perspective:1200px] lg:mt-0 lg:max-w-none">
           {/* Órbita en dos mitades: la de abajo pasa por detrás de las tarjetas y la de arriba por delante */}
           <svg className="hero-orbit pointer-events-none absolute inset-[-6%] z-0 overflow-visible" viewBox="0 0 400 400" aria-hidden="true">
             <g transform={`rotate(${ORBIT.tilt} 200 200)`}>

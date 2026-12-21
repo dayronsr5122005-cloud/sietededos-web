@@ -131,33 +131,33 @@ export function IdeaBank() {
     ) : null
 
   return (
-    <section ref={root} id="banco-de-ideas" aria-labelledby="bank-title" className="relative bg-paper py-24 md:py-36">
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 md:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <section ref={root} id="banco-de-ideas" aria-labelledby="bank-title" className="relative bg-paper py-24 max-md:py-14 md:py-36">
+      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 max-md:gap-8 md:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <p className="bank-rise mb-5 inline-flex items-center gap-2 rounded-full bg-sun px-4 py-1.5 text-[14px] font-bold">
             <span className="size-2 rounded-full bg-ink" aria-hidden="true" /> Propuestas abiertas
           </p>
-          <h2 id="bank-title" className="bank-rise display text-[clamp(44px,6vw,92px)]">
+          <h2 id="bank-title" className="bank-rise display text-[clamp(44px,6vw,92px)] max-md:text-[40px]">
             Banco <b className="block">de ideas</b>
           </h2>
-          <p className="bank-rise mt-6 max-w-[40ch] text-[clamp(18px,1.5vw,21px)] leading-snug">
-            Aquí guardamos las propuestas que pueden convertirse en el próximo proyecto de Siete de Dos. No hace falta que esté terminada: una buena
-            pregunta también es una idea.
+          <p className="bank-rise mt-6 max-w-[40ch] text-[clamp(18px,1.5vw,21px)] leading-snug max-md:mt-4 max-md:text-[16px]">
+            Aquí guardamos las propuestas que pueden convertirse en el próximo proyecto de Siete de Dos.<span className="max-md:hidden"> No hace falta que esté terminada: una buena
+            pregunta también es una idea.</span>
           </p>
-          <ol className="bank-rise mt-10 grid gap-3">
+          <ol className="bank-rise mt-10 grid gap-3 max-md:mt-6 max-md:gap-2">
             {steps.map((s, i) => (
               <li key={s.t} className="flex items-start gap-4">
-                <span className={`grid size-11 shrink-0 place-items-center rounded-full ${s.c} text-[17px] font-extrabold`} aria-hidden="true">
+                <span className={`grid size-11 shrink-0 place-items-center rounded-full ${s.c} text-[17px] font-extrabold max-md:size-9 max-md:text-[15px]`} aria-hidden="true">
                   {i + 1}
                 </span>
-                <p className="pt-1.5 text-[17px] leading-snug">
+                <p className="pt-1.5 text-[17px] leading-snug max-md:pt-1 max-md:text-[15px]">
                   <b>{s.t}.</b> {s.d}
                 </p>
               </li>
             ))}
           </ol>
           {!open && (
-            <div className="bank-rise mt-10">
+            <div className="bank-rise mt-10 max-md:mt-6">
               <Button onClick={() => setOpen(true)} icon={<Plus className="size-5" />}>
                 Proponer una idea
               </Button>
@@ -167,7 +167,7 @@ export function IdeaBank() {
 
         <div className="relative">
           {!open ? (
-            <div className="stack relative mx-auto grid aspect-[4/5] w-full max-w-[460px] place-items-center" aria-hidden="true">
+            <div className="stack relative mx-auto grid aspect-[4/5] w-full max-w-[460px] place-items-center max-md:hidden" aria-hidden="true">
               {stackColors.map((c, i) => (
                 <div
                   key={c}
