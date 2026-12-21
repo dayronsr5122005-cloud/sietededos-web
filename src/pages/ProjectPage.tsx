@@ -4,6 +4,8 @@ import { projects, type Project } from '../data/projects'
 import { projectHref } from '../lib/router'
 import { ProjectArt } from '../components/ProjectArt'
 import { MediaSlot } from '../components/MediaSlot'
+import { Photo } from '../components/Photo'
+import { videoEmbed } from '../lib/media'
 import { Button } from '../components/Button'
 import { ArrowLeft, ArrowRight } from '../components/Icons'
 
@@ -31,6 +33,8 @@ export function ProjectPage({ project }: { project: Project }) {
         gsap.from(q('.pp-line > span'), { yPercent: 110, stagger: 0.08, duration: 1.1, ease: 'expo.out', delay: 0.35 })
         gsap.from(q('.pp-fade'), { y: 30, autoAlpha: 0, stagger: 0.08, delay: 0.6 })
         gsap.from(q('.pp-art'), { scale: 0.6, rotation: -40, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: 0.4 })
+        gsap.from(q('.pp-cover'), { scale: 0.85, rotation: -6, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: 0.4 })
+        gsap.to(q('.pp-cover'), { rotation: 4, yPercent: 8, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
         gsap.to(q('.pp-art'), { rotation: 90, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
         q('.pp-rise').forEach((el) => gsap.from(el, { y: 60, autoAlpha: 0, scrollTrigger: { trigger: el, start: 'top 88%' } }))
       })
@@ -59,7 +63,17 @@ export function ProjectPage({ project }: { project: Project }) {
             </h1>
             <p className="pp-fade mt-6 max-w-[34ch] text-[clamp(20px,1.8vw,26px)] leading-snug">{project.summary}</p>
           </div>
-          <ProjectArt art={project.art} className="pp-art mx-auto w-[min(70vw,380px)]" />
+          {project.cover ? (
+            <Photo
+              img={project.cover}
+              eager
+              sizes="(min-width: 1024px) 460px, 80vw"
+              fallbackAlt={project.title}
+              className="pp-cover mx-auto aspect-[4/5] w-[min(80vw,460px)] rounded-[28px] border-2 border-ink"
+            />
+          ) : (
+            <ProjectArt art={project.art} className="pp-art mx-auto w-[min(70vw,380px)]" />
+          )}
         </div>
       </header>
 
@@ -115,13 +129,17 @@ export function ProjectPage({ project }: { project: Project }) {
           </aside>
         </div>
 
-        <div className="mt-24 grid gap-5 md:grid-cols-[2fr_1fr]">
-          <MediaSlot className="pp-rise" kind="vídeo" label="Aquí irá el vídeo o la pieza principal del proyecto." />
-          <div className="grid gap-5">
-            <MediaSlot className="pp-rise" ratio="4 / 3" label="Fotografía del proceso." />
-            <MediaSlot className="pp-rise" ratio="4 / 3" label="Fotografía del equipo o del encuentro." />
+        {project.sample ? (
+          <div className="mt-24 grid gap-5 md:grid-cols-[2fr_1fr]">
+            <MediaSlot className="pp-rise" kind="vídeo" label="Aquí irá el vídeo o la pieza principal del proyecto." />
+            <div className="grid gap-5">
+              <MediaSlot className="pp-rise" ratio="4 / 3" label="Fotografía del proceso." />
+              <MediaSlot className="pp-rise" ratio="4 / 3" label="Fotografía del equipo o del encuentro." />
+            </div>
           </div>
-        </div>
+        ) : (
+          <ProjectMedia project={project} />
+        )}
       </div>
 
       <nav aria-label="Otros proyectos" className="grid border-t-2 border-ink md:grid-cols-2">
@@ -143,5 +161,43 @@ export function ProjectPage({ project }: { project: Project }) {
         </a>
       </nav>
     </article>
+  )
+}
+
+/** Vídeo y fotos subidos desde el panel. Si no hay nada, no se muestra el bloque. */
+function ProjectMedia({ project }: { project: Project }) {
+  const embed = videoEmbed(project.video)
+  const photos = project.gallery ?? []
+  if (!embed && photos.length === 0) return null
+  return (
+    <section aria-label="Imágenes y vídeo del proyecto" className="mt-24 grid gap-5">
+      {embed && (
+        <div className="pp-rise overflow-hidden rounded-[22px] border-2 border-ink bg-ink" style={{ aspectRatio: '16 / 9' }}>
+          <iframe
+            src={embed}
+            title={`Vídeo: ${project.title}`}
+            className="size-full"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      )}
+      {photos.length > 0 && (
+        <ul className={`grid gap-5 ${photos.length === 1 ? '' : 'sm:grid-cols-2'} ${photos.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+          {photos.map((img, i) => (
+            <li key={img.url} className="pp-rise">
+              <Photo
+                img={img}
+                sizes={photos.length === 1 ? '(min-width: 1240px) 1160px, 92vw' : '(min-width: 1024px) 40vw, (min-width: 640px) 46vw, 92vw'}
+                fallbackAlt={`${project.title}: foto ${i + 1}`}
+                className={`size-full rounded-[22px] border-2 border-ink ${photos.length === 1 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

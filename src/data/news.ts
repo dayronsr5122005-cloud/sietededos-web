@@ -1,4 +1,5 @@
 import type { ColorName } from './site'
+import type { Img } from '../lib/media'
 
 /**
  * Actualidad. Para publicar, añade una entrada al principio de la lista.
@@ -15,6 +16,7 @@ export type NewsItem = {
   body: string
   /** Fecha legible, p. ej. «12 marzo 2027». Vacía en los ejemplos. */
   date: string
+  image?: Img
   sample?: boolean
 }
 

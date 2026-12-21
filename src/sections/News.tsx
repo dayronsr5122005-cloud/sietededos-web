@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, MQ, prefersReducedMotion, useGsap } from '../lib/gsap'
 import { categoryColor, news, type NewsCategory } from '../data/news'
 import { Plus } from '../components/Icons'
+import { Photo } from '../components/Photo'
 
 const bg: Record<string, string> = {
   sky: 'bg-sky',
@@ -91,7 +92,17 @@ export function News() {
                       className={`grid transition-[grid-template-rows] duration-500 ease-out-soft ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                       hidden={!open}
                     >
-                      <p className="max-w-[60ch] overflow-hidden pt-4 text-[17px] leading-relaxed">{n.body}</p>
+                      <div className="overflow-hidden">
+                        {n.image && (
+                          <Photo
+                            img={n.image}
+                            sizes="(min-width: 1024px) 640px, 90vw"
+                            fallbackAlt=""
+                            className="mt-5 aspect-[16/9] w-full max-w-[640px] rounded-[18px] border-2 border-ink"
+                          />
+                        )}
+                        <p className="max-w-[60ch] pt-4 text-[17px] leading-relaxed">{n.body}</p>
+                      </div>
                     </div>
                   </div>
                   <button

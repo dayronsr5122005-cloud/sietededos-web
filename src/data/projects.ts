@@ -1,4 +1,5 @@
 import type { ColorName } from './site'
+import type { Img } from '../lib/media'
 
 /**
  * Proyectos de la portada y sus páginas individuales.
@@ -16,6 +17,10 @@ export type Project = {
   color: ColorName
   status: string
   art: 'lens' | 'layers' | 'grid' | 'archive'
+  /** Imagen principal, fotos y vídeo (YouTube o Vimeo), desde el panel */
+  cover?: Img
+  gallery?: Img[]
+  video?: string
   /** Tarjeta de ejemplo (texto neutro) */
   sample?: boolean
 }

@@ -70,6 +70,17 @@ export const ajustes = defineType({
   preview: { prepare: () => ({ title: 'Ajustes de la web' }) },
 })
 
+/** Imagen con texto alternativo (para lectores de pantalla) y punto de interés para recortar bien. */
+const imagen = (name: string, title: string, description?: string) =>
+  defineField({
+    name,
+    title,
+    description,
+    type: 'image',
+    options: { hotspot: true },
+    fields: [defineField({ name: 'alt', title: 'Qué se ve en la imagen', description: 'Una frase corta. La leen los lectores de pantalla.', type: 'string' })],
+  })
+
 export const proyecto = defineType({
   name: 'proyecto',
   title: 'Proyecto',
@@ -98,10 +109,26 @@ export const proyecto = defineType({
       options: { list: [{ title: 'Círculos', value: 'lens' }, { title: 'Ondas', value: 'layers' }, { title: 'Cuadrícula', value: 'grid' }, { title: 'Archivo', value: 'archive' }], layout: 'radio', direction: 'horizontal' },
       initialValue: 'lens',
     }),
+    imagen('portada', 'Imagen principal', 'Sale en la tarjeta del proyecto y arriba en su página. Sustituye al dibujo.'),
+    defineField({
+      name: 'galeria',
+      title: 'Fotos del proyecto',
+      description: 'Salen al final de la página del proyecto. Puedes arrastrar varias a la vez.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', title: 'Qué se ve en la imagen', type: 'string' })] })],
+      options: { layout: 'grid' },
+    }),
+    defineField({
+      name: 'video',
+      title: 'Vídeo',
+      description: 'Pega el enlace de YouTube o Vimeo.',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }).custom((v) => (!v || /youtu\.?be|vimeo\.com/.test(v) ? true : 'Tiene que ser un enlace de YouTube o Vimeo')),
+    }),
     defineField({ name: 'orden', title: 'Orden', description: 'Los números más bajos salen primero.', type: 'number', initialValue: 10 }),
   ],
   orderings: [{ title: 'Orden', name: 'orden', by: [{ field: 'orden', direction: 'asc' }] }],
-  preview: { select: { title: 'titulo', subtitle: 'tipo' } },
+  preview: { select: { title: 'titulo', subtitle: 'tipo', media: 'portada' } },
 })
 
 export const noticia = defineType({
@@ -114,9 +141,10 @@ export const noticia = defineType({
     defineField({ name: 'fecha', title: 'Fecha', type: 'date', options: { dateFormat: 'DD/MM/YYYY' } }),
     defineField({ name: 'resumen', title: 'Resumen', type: 'string', validation: (r) => r.max(180) }),
     defineField({ name: 'texto', title: 'Texto completo', type: 'text', rows: 6 }),
+    imagen('imagen', 'Imagen', 'Opcional. Sale junto a la publicación.'),
   ],
   orderings: [{ title: 'Fecha', name: 'fecha', by: [{ field: 'fecha', direction: 'desc' }] }],
-  preview: { select: { title: 'titulo', subtitle: 'categoria' } },
+  preview: { select: { title: 'titulo', subtitle: 'categoria', media: 'imagen' } },
 })
 
 export const schemaTypes = [ajustes, proyecto, noticia]

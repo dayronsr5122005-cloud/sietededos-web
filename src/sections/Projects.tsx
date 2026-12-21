@@ -4,6 +4,7 @@ import { projects } from '../data/projects'
 import { projectHref } from '../lib/router'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from '../components/Icons'
 import { ProjectArt } from '../components/ProjectArt'
+import { Photo } from '../components/Photo'
 
 const cardBg: Record<string, string> = {
   sky: 'bg-sky',
@@ -234,7 +235,16 @@ export function Projects() {
               </h3>
               <div className="mt-auto flex items-end justify-between gap-4">
                 <p className="max-w-[28ch] text-[17px] leading-snug">{p.summary}</p>
-                <ProjectArt art={p.art} className="hidden size-28 shrink-0 transition-transform duration-700 group-hover:rotate-12 sm:block" />
+                {p.cover ? (
+                  <Photo
+                    img={p.cover}
+                    sizes="(min-width: 640px) 160px, 104px"
+                    fallbackAlt=""
+                    className="size-26 shrink-0 rounded-[18px] border-2 border-ink transition-transform duration-700 group-hover:-rotate-3 sm:size-40"
+                  />
+                ) : (
+                  <ProjectArt art={p.art} className="hidden size-28 shrink-0 transition-transform duration-700 group-hover:rotate-12 sm:block" />
+                )}
               </div>
               <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper">
                 Ver proyecto <ArrowUpRight />

@@ -10,6 +10,7 @@ import { projects, type Project } from '../data/projects'
 import { news, type NewsItem, type NewsCategory } from '../data/news'
 import { sections } from '../data/sections'
 import { site, socials, type ColorName } from '../data/site'
+import { isSafeImg, videoEmbed, type Img } from './media'
 
 const projectId = (import.meta.env.VITE_SANITY_PROJECT_ID as string | undefined)?.trim() ?? ''
 const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined)?.trim() || 'production'
@@ -17,9 +18,14 @@ const dataset = (import.meta.env.VITE_SANITY_DATASET as string | undefined)?.tri
 const QUERY = `{
   "ajustes": *[_id == "ajustes"][0],
   "proyectos": *[_type == "proyecto" && defined(slug.current)] | order(orden asc, _createdAt asc){
-    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, forma
+    titulo, "slug": slug.current, tipo, estado, resumen, descripcion, objetivos, disciplinas, color, forma, video,
+    "portada": select(defined(portada.asset) => portada{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }),
+    "galeria": galeria[defined(asset)]{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y }
   },
-  "noticias": *[_type == "noticia"] | order(fecha desc, _createdAt desc){ _id, categoria, titulo, fecha, resumen, texto }
+  "noticias": *[_type == "noticia"] | order(fecha desc, _createdAt desc){
+    _id, categoria, titulo, fecha, resumen, texto,
+    "imagen": select(defined(imagen.asset) => imagen{ "url": asset->url, alt, "x": hotspot.x, "y": hotspot.y })
+  }
 }`
 
 type Ajustes = {
@@ -42,8 +48,11 @@ type Proyecto = {
   disciplinas?: string[]
   color?: ColorName
   forma?: Project['art']
+  video?: string
+  portada?: Img | null
+  galeria?: Img[] | null
 }
-type Noticia = { _id: string; categoria: NewsCategory; titulo: string; fecha?: string; resumen?: string; texto?: string }
+type Noticia = { _id: string; categoria: NewsCategory; titulo: string; fecha?: string; resumen?: string; texto?: string; imagen?: Img | null }
 
 const COLORS: ColorName[] = ['sky', 'rose', 'sun', 'mint', 'tangerine', 'lavender']
 const ARTS: Project['art'][] = ['lens', 'layers', 'grid', 'archive']
@@ -101,6 +110,9 @@ function apply({ ajustes, proyectos, noticias }: { ajustes: Ajustes | null; proy
       color: p.color && COLORS.includes(p.color) ? p.color : COLORS[i % COLORS.length],
       status: p.estado ?? '',
       art: p.forma && ARTS.includes(p.forma) ? p.forma : ARTS[i % ARTS.length],
+      cover: isSafeImg(p.portada) ? p.portada : undefined,
+      gallery: (p.galeria ?? []).filter(isSafeImg),
+      video: videoEmbed(p.video) ? p.video : undefined,
     }))
     projects.splice(0, projects.length, ...list)
   }
@@ -113,6 +125,7 @@ function apply({ ajustes, proyectos, noticias }: { ajustes: Ajustes | null; proy
       excerpt: n.resumen ?? '',
       body: n.texto ?? '',
       date: fmtDate(n.fecha),
+      image: isSafeImg(n.imagen) ? n.imagen : undefined,
     }))
     news.splice(0, news.length, ...list)
   }
