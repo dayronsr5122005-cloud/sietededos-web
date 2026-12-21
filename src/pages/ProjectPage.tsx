@@ -41,10 +41,10 @@ export function ProjectPage({ project }: { project: Project }) {
 
   return (
     <article ref={root} aria-labelledby="pp-title">
-      <header className={`relative overflow-hidden ${bg[project.color]} pb-16 pt-[calc(var(--header-h)+48px)] md:pb-24`}>
-        <div className="mx-auto grid max-w-[1240px] items-end gap-10 px-5 md:px-10 lg:grid-cols-[1.4fr_1fr]">
+      <header className={`relative overflow-hidden ${bg[project.color]} pb-16 pt-[calc(var(--header-h)+48px)] max-md:pb-10 max-md:pt-[calc(var(--header-h)+20px)] md:pb-24`}>
+        <div className="mx-auto grid max-w-[1240px] items-end gap-10 px-5 max-lg:gap-8 md:px-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="@container min-w-0">
-            <a href="#proyectos" className="pp-fade mb-10 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline">
+            <a href="#proyectos" className="pp-fade mb-10 max-md:mb-4 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline">
               <ArrowLeft /> Todos los proyectos
             </a>
             <div className="pp-fade flex flex-wrap items-center gap-3">
@@ -53,7 +53,7 @@ export function ProjectPage({ project }: { project: Project }) {
             </div>
             <h1
               id="pp-title"
-              className="display mt-6 italic"
+              className="display mt-6 italic max-md:mt-4"
               // La palabra más larga cabe siempre en la columna (sin cortar la última letra)
               style={{ fontSize: `min(clamp(48px, 7vw, 116px), calc(100cqw / ${(Math.max(...project.title.split(' ').map((w) => w.length)) * 0.78 + 0.3).toFixed(2)}))` }}
             >
@@ -63,7 +63,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 </span>
               ))}
             </h1>
-            <p className="pp-fade mt-6 max-w-[34ch] text-[clamp(20px,1.8vw,26px)] leading-snug">{project.summary}</p>
+            <p className="pp-fade mt-6 max-md:mt-4 max-w-[34ch] text-[clamp(20px,1.8vw,26px)] leading-snug">{project.summary}</p>
           </div>
           {project.cover ? (
             <Photo
@@ -74,7 +74,7 @@ export function ProjectPage({ project }: { project: Project }) {
               className="pp-cover mx-auto aspect-[4/5] w-[min(80vw,460px)] rounded-[28px] border-2 border-ink"
             />
           ) : (
-            <ProjectArt art={project.art} className="pp-art mx-auto w-[min(70vw,380px)]" />
+            <ProjectArt art={project.art} className="pp-art mx-auto w-[min(70vw,380px)] max-lg:absolute max-lg:right-5 max-lg:top-[calc(var(--header-h)+20px)] max-lg:w-16 md:max-lg:right-10 md:max-lg:top-[calc(var(--header-h)+48px)] md:max-lg:w-24" />
           )}
         </div>
       </header>
