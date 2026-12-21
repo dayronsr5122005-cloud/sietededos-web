@@ -130,7 +130,8 @@ export function Hero() {
     // Móvil y tablet: sin fijar la página; las tarjetas se abren al pasar por ellas
     mm.add(MQ.mobile, () => {
       const tl = buildSpread(0.62)
-      gsap.timeline({ scrollTrigger: { trigger: q('.hero-stage')[0], start: 'top 70%', end: 'bottom 25%', scrub: 0.6 } }).add(tl)
+      // Empieza en cuanto se hace scroll y termina cuando las tarjetas están en el centro de la pantalla
+      gsap.timeline({ scrollTrigger: { trigger: q('.hero-stage')[0], start: () => 0, end: 'center 52%', scrub: 0.6, invalidateOnRefresh: true } }).add(tl)
     })
 
     // Movimiento reducido: composición abierta y estática
