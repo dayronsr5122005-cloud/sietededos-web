@@ -6,7 +6,7 @@ export function PintaderaInput(props: StringInputProps) {
   const { value, onChange, readOnly, path } = props
   // Si el proyecto aún tiene el dibujo antiguo, marcamos la pintadera que lo sustituye
   const legacy = useFormValue(['forma']) as string | undefined
-  const current = value ?? (legacy ? OLD_ARTS[legacy] : undefined)
+  const current = value && !OLD_ARTS[value] ? value : (OLD_ARTS[value ?? ''] ?? (legacy ? OLD_ARTS[legacy] : undefined))
   return (
     <div role="radiogroup" aria-label={String(path.at(-1))} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))', gap: 8 }}>
       {PINTADERAS.map((p) => {

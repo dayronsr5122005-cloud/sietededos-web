@@ -1,22 +1,21 @@
-import { useId } from 'react'
 import type { Project } from '../data/projects'
 
-export type Pintadera = 'sol' | 'anillos' | 'triangulos' | 'espiral' | 'damero' | 'zigzag' | 'rombos' | 'flor'
+export type Pintadera = 'sol' | 'triangulos' | 'espiral' | 'damero' | 'yaz'
 
 /** Orden y nombres de las pintaderas (el panel usa los mismos). */
 export const PINTADERAS: { value: Pintadera; title: string }[] = [
   { value: 'sol', title: 'Sol' },
-  { value: 'anillos', title: 'Anillos' },
-  { value: 'triangulos', title: 'Triángulos' },
   { value: 'espiral', title: 'Espiral' },
-  { value: 'damero', title: 'Damero' },
-  { value: 'zigzag', title: 'Zigzag' },
-  { value: 'rombos', title: 'Rombos' },
-  { value: 'flor', title: 'Flor' },
+  { value: 'triangulos', title: 'Triángulo' },
+  { value: 'damero', title: 'Cuadrado' },
+  { value: 'yaz', title: 'Yaz' },
 ]
 
-/** Valores antiguos del panel («Dibujo de la tarjeta») → pintadera equivalente */
-export const OLD_ARTS: Record<string, Pintadera> = { lens: 'anillos', layers: 'zigzag', grid: 'damero', archive: 'rombos' }
+/** Valores antiguos del panel (dibujos y pintaderas retiradas) → pintadera equivalente */
+export const OLD_ARTS: Record<string, Pintadera> = {
+  lens: 'sol', layers: 'espiral', grid: 'damero', archive: 'triangulos',
+  anillos: 'sol', zigzag: 'espiral', rombos: 'damero', flor: 'yaz',
+}
 
 const INK = '#101010'
 const line = { fill: 'none', stroke: INK, strokeWidth: 6, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
@@ -48,7 +47,6 @@ function spiral() {
  * dibujados para la web con el negro de la paleta sobre el color de cada tarjeta.
  */
 export function ProjectArt({ art, className = '' }: { art: Project['art']; className?: string }) {
-  const id = useId().replace(/:/g, '')
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
       {art === 'sol' && (
@@ -62,18 +60,6 @@ export function ProjectArt({ art, className = '' }: { art: Project['art']; class
           <circle cx="100" cy="100" r="50" {...line} />
           <circle cx="100" cy="100" r="31" {...line} strokeWidth="10" />
           <circle cx="100" cy="100" r="12" fill={INK} />
-        </g>
-      )}
-      {art === 'anillos' && (
-        <g>
-          <circle cx="100" cy="100" r="84" {...line} />
-          {Array.from({ length: 28 }, (_, i) => {
-            const a = (i / 28) * Math.PI * 2
-            return <path key={i} d={`M${100 + 62 * Math.cos(a)} ${100 + 62 * Math.sin(a)}L${100 + 76 * Math.cos(a + 0.12)} ${100 + 76 * Math.sin(a + 0.12)}`} {...line} strokeWidth="5" />
-          })}
-          <circle cx="100" cy="100" r="54" {...line} />
-          <circle cx="100" cy="100" r="34" {...line} strokeDasharray="0 13" strokeWidth="8" />
-          <circle cx="100" cy="100" r="16" fill={INK} />
         </g>
       )}
       {art === 'triangulos' && (
@@ -96,45 +82,11 @@ export function ProjectArt({ art, className = '' }: { art: Project['art']; class
           })}
         </g>
       )}
-      {art === 'zigzag' && (
-        <g>
-          <clipPath id={`zz${id}`}>
-            <circle cx="100" cy="100" r="70" />
-          </clipPath>
-          <circle cx="100" cy="100" r="84" {...line} />
-          <g clipPath={`url(#zz${id})`}>
-            {[0, 1, 2, 3, 4].map((i) => {
-              const y = 44 + i * 28
-              const pts = Array.from({ length: 11 }, (_, j) => `${10 + j * 18} ${j % 2 ? y - 10 : y + 10}`)
-              return <path key={i} d={`M${pts.join('L')}`} {...line} strokeWidth="8" />
-            })}
-          </g>
-        </g>
-      )}
-      {art === 'rombos' && (
-        <g>
-          <path d="M100 14L186 100L100 186L14 100Z" {...line} />
-          {[-1, 0, 1].flatMap((i) =>
-            [-1, 0, 1].map((j) => {
-              const cx = 100 + (i - j) * 26, cy = 100 + (i + j) * 26, h = 15
-              const d = `M${cx} ${cy - h}L${cx + h} ${cy}L${cx} ${cy + h}L${cx - h} ${cy}Z`
-              return (i + j) % 2 === 0 ? <path key={`${i}${j}`} d={d} fill={INK} /> : <path key={`${i}${j}`} d={d} {...line} strokeWidth="5" />
-            }),
-          )}
-        </g>
-      )}
-      {art === 'flor' && (
-        <g>
-          <circle cx="100" cy="100" r="86" {...line} />
-          {[0, 1, 2, 3].map((i) => {
-            const a = (i / 4) * Math.PI * 2 - Math.PI / 2
-            return <circle key={i} cx={100 + 44 * Math.cos(a)} cy={100 + 44 * Math.sin(a)} r="20" {...line} />
-          })}
-          {[0, 1, 2, 3].map((i) => {
-            const a = (i / 4) * Math.PI * 2 - Math.PI / 4
-            return <circle key={i} cx={100 + 52 * Math.cos(a)} cy={100 + 52 * Math.sin(a)} r="8" fill={INK} />
-          })}
-          <circle cx="100" cy="100" r="16" fill={INK} />
+      {art === 'yaz' && (
+        <g {...line} strokeWidth="20">
+          <path d="M26 36Q46 18 50 46C54 72 74 86 100 86S146 72 150 46Q154 18 174 36" />
+          <path d="M100 86V114" />
+          <path d="M26 164Q46 182 50 154C54 128 74 114 100 114S146 128 150 154Q154 182 174 164" />
         </g>
       )}
     </svg>
