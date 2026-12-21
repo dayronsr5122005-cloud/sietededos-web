@@ -4,11 +4,12 @@ import { Words } from '../components/Words'
 import { palette } from '../data/site'
 import { canaryIslands } from '../data/canarias'
 
+// Colores que no coinciden con ningún fondo de la sección (azul, rosa y amarillo)
 const values = [
   { t: 'El arte como motor de cambio', c: 'bg-tangerine' },
-  { t: 'Conectar personas con inquietudes artísticas', c: 'bg-sky' },
+  { t: 'Conectar personas con inquietudes artísticas', c: 'bg-paper' },
   { t: 'Compartir recursos, conocimientos y oportunidades', c: 'bg-mint' },
-  { t: 'Crear proyectos culturales de manera colaborativa', c: 'bg-rose' },
+  { t: 'Crear proyectos culturales de manera colaborativa', c: 'bg-teal' },
   { t: 'Un espacio abierto a nuevas ideas y disciplinas', c: 'bg-lavender' },
 ]
 
@@ -173,7 +174,7 @@ export function About() {
           {values.map((v, i) => (
             <li
               key={v.t}
-              className={`value flex min-h-44 flex-col justify-between rounded-[22px] ${v.c} p-5 text-[19px] font-semibold leading-tight ${v.c === 'bg-lavender' ? 'text-paper' : ''} ${i % 2 ? 'lg:translate-y-8' : ''}`}
+              className={`value flex min-h-44 flex-col justify-between rounded-[22px] ${v.c} p-5 text-[19px] font-semibold leading-tight ${v.c === 'bg-lavender' || v.c === 'bg-teal' ? 'text-paper' : ''} ${i % 2 ? 'lg:translate-y-8' : ''}`}
             >
               <span aria-hidden="true" className="text-[15px] font-bold opacity-70">7/{i + 1}</span>
               {v.t}
