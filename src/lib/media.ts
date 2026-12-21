@@ -23,10 +23,10 @@ export function videoEmbed(url?: string): string {
     else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
       id = u.searchParams.get('v') ?? u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] ?? ''
     }
-    if (/^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`
+    if (/^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`
     if (host === 'vimeo.com' || host === 'player.vimeo.com') {
       const v = u.pathname.match(/(\d{6,12})/)?.[1]
-      if (v) return `https://player.vimeo.com/video/${v}?dnt=1`
+      if (v) return `https://player.vimeo.com/video/${v}?dnt=1&playsinline=1`
     }
   } catch {
     /* enlace no válido */

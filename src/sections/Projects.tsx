@@ -46,6 +46,10 @@ function place(d: number, mode: Mode) {
   }
 }
 
+/** Escritorio: scroll extra con el primer proyecto quieto (en alturas de pantalla) y scroll por tarjeta. */
+const HOLD = 0.7
+const STEP = 0.75
+
 export function Projects() {
   const TOTAL = projects.length + 1 // + tarjeta «propón un proyecto»
   const root = useRef<HTMLElement>(null)
@@ -71,16 +75,29 @@ export function Projects() {
       state.current.mode = 'wide'
       state.current.p = 0
       render()
+      // Recorrido: primero una pausa con el primer proyecto quieto y luego un tramo por tarjeta
+      const hold = () => window.innerHeight * HOLD
+      const step = () => window.innerHeight * STEP
+      const total = () => hold() + (TOTAL - 1) * step()
       const st = ScrollTrigger.create({
         trigger: root.current,
         start: 'top top',
-        end: () => `+=${(TOTAL - 1) * window.innerHeight * 0.75}`,
+        end: () => `+=${total()}`,
         pin: true,
         scrub: 0.6,
         anticipatePin: 1,
-        snap: { snapTo: 1 / (TOTAL - 1), duration: { min: 0.25, max: 0.7 }, delay: 0.12, ease: 'power2.inOut' },
+        snap: {
+          snapTo: (value: number) => {
+            const points = [0, ...Array.from({ length: TOTAL - 1 }, (_, k) => (hold() + (k + 1) * step()) / total())]
+            return points.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a))
+          },
+          duration: { min: 0.25, max: 0.7 },
+          delay: 0.12,
+          ease: 'power2.inOut',
+        },
         onUpdate(self) {
-          state.current.p = self.progress * (TOTAL - 1)
+          const px = self.progress * total()
+          state.current.p = gsap.utils.clamp(0, TOTAL - 1, (px - hold()) / step())
           render()
         },
       })
@@ -105,7 +122,8 @@ export function Projects() {
       const st = stRef.current
       if (st) {
         // En escritorio movemos el scroll; la baraja lo sigue
-        const y = st.start + (target / (TOTAL - 1)) * (st.end - st.start)
+        const vh = window.innerHeight
+        const y = st.start + (target === 0 ? 0 : vh * HOLD + target * vh * STEP)
         window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
         return
       }

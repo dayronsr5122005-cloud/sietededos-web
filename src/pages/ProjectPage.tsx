@@ -157,12 +157,12 @@ function ProjectMedia({ project }: { project: Project }) {
   return (
     <section aria-label="Imágenes y vídeo del proyecto" className="mt-24 grid gap-5">
       {embed && (
-        <div className="pp-rise overflow-hidden rounded-[22px] border-2 border-ink bg-ink" style={{ aspectRatio: '16 / 9' }}>
+        // Sin animación ni carga diferida: en Safari de iPhone el vídeo se quedaba en negro
+        <div className="isolate overflow-hidden rounded-[22px] border-2 border-ink bg-ink [transform:translateZ(0)]" style={{ aspectRatio: '16 / 9' }}>
           <iframe
             src={embed}
             title={`Vídeo: ${project.title}`}
-            className="size-full"
-            loading="lazy"
+            className="block size-full"
             allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
