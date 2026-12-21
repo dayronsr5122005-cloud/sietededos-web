@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Siete de Dos · Asociación sociocultural en Fuerteventura</title>
+    <meta name="claude:search" content="Web oficial de Siete de Dos, una asociación sociocultural de Fuerteventura que impulsa el arte, la creatividad y los proyectos colectivos. Portada con tarjetas de colores y el número 7/2 que se separan al hacer scroll, líneas de trabajo, baraja de proyectos, banco de ideas con formulario, actualidad y pie con banda de disciplinas. Estilo editorial con bloques de color planos, tipografía grotesca y animaciones GSAP." />
+    <meta name="description" content="Siete de Dos es una asociación sociocultural de Fuerteventura que impulsa el arte, la creatividad, la participación social y los proyectos culturales colectivos." />
+    <meta name="theme-color" content="#A4D3E9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Siete de Dos" />
+    <meta property="og:title" content="Siete de Dos · La cultura no se consume. Se construye juntos." />
+    <meta property="og:description" content="Asociación sociocultural que impulsa el arte, la creatividad y los proyectos colectivos en Fuerteventura." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Siete de Dos",
+        "alternateName": "sietededos",
+        "description": "Asociación sociocultural que impulsa el arte, la creatividad y los proyectos colectivos en Fuerteventura.",
+        "areaServed": "Fuerteventura, Islas Canarias",
+        "address": { "@type": "PostalAddress", "addressRegion": "Fuerteventura", "addressCountry": "ES" }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Formulario oculto para que Netlify detecte el banco de ideas (Netlify Forms). -->
+    <form name="banco-de-ideas" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="name" /><input name="email" /><input name="discipline" /><textarea name="description"></textarea>
+    </form>
+    <noscript>Siete de Dos · Asociación sociocultural en Fuerteventura. Activa JavaScript para ver la web completa.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
