@@ -33,6 +33,7 @@ function place(d: number, mode: Mode) {
       rotation: d * (wide ? 3.5 : 3),
       opacity: gsap.utils.clamp(0, 1, (wide ? 3.6 : 2.8) - d),
       zIndex: Math.round(100 - d * 10),
+      pointerEvents: 'auto',
     }
   }
   // Tarjetas que ya han pasado: se deslizan por detrás y desaparecen
@@ -43,6 +44,8 @@ function place(d: number, mode: Mode) {
     rotation: d * 9,
     opacity: gsap.utils.clamp(0, 1, 1 + d * 1.15),
     zIndex: Math.round(100 + d * 20),
+    // Ya pasada: no debe tapar las flechas ni recibir clics aunque sea invisible
+    pointerEvents: d <= -0.5 ? 'none' : 'auto',
   }
 }
 
@@ -261,7 +264,7 @@ export function Projects() {
                     className="size-26 shrink-0 rounded-[18px] border-2 border-ink transition-transform duration-700 group-hover:-rotate-3 sm:size-40"
                   />
                 ) : (
-                  <ProjectArt art={p.art} className="hidden size-28 shrink-0 transition-transform duration-700 group-hover:rotate-12 sm:block" />
+                  <ProjectArt art={p.art} className="size-20 shrink-0 transition-transform duration-700 group-hover:rotate-12 sm:size-28" />
                 )}
               </div>
               <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-[15px] font-semibold text-paper">

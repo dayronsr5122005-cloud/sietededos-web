@@ -230,7 +230,7 @@ function MoreProjects({ current }: { current: Project }) {
                 {p.cover ? (
                   <Photo img={p.cover} sizes="112px" fallbackAlt="" className="size-24 shrink-0 rounded-[16px] border-2 border-ink md:size-28" />
                 ) : (
-                  <ProjectArt art={p.art} className="hidden size-24 shrink-0 sm:block md:size-28" />
+                  <ProjectArt art={p.art} className="size-16 shrink-0 sm:size-24 md:size-28" />
                 )}
               </div>
             </a>
