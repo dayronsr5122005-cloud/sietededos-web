@@ -15,13 +15,13 @@ const steps = [
   { t: 'La ponemos en marcha', d: 'Buscamos personas, recursos y espacio para hacerla realidad.', c: 'bg-rose' },
 ]
 
-/** Formas geométricas: posición (%), tamaño, velocidad de scroll y giro. */
+/** Formas geométricas: posición (%), tamaño, velocidad de scroll y giro. `m`: sitio propio en móvil, en los huecos que deja el texto. */
 const shapes = [
-  { k: 'circle', c: palette.teal, x: 91, y: 6, s: 130, sp: -120, r: 0 },
-  { k: 'half', c: palette.sun, x: 49, y: 5, s: 130, sp: 90, r: 120 },
-  { k: 'tri', c: palette.tangerine, x: 47, y: 80, s: 100, sp: -120, r: -90 },
-  { k: 'ring', c: palette.ink, x: 93, y: 84, s: 70, sp: 70, r: 0 },
-  { k: 'square', c: palette.lavender, x: -1, y: 52, s: 64, sp: -60, r: 180 },
+  { k: 'circle', c: palette.teal, x: 91, y: 6, s: 130, sp: -120, r: 0, m: 'max-md:!left-auto max-md:-right-6 max-md:!top-[70px] max-md:!w-[84px]' },
+  { k: 'half', c: palette.sun, x: 49, y: 5, s: 130, sp: 90, r: 120, m: 'max-md:!left-[56%] max-md:!top-[18px] max-md:!w-[62px]' },
+  { k: 'tri', c: palette.tangerine, x: 47, y: 80, s: 100, sp: -120, r: -90, m: 'max-md:!left-[66%] max-md:!top-auto max-md:bottom-[44px] max-md:!w-[58px]' },
+  { k: 'ring', c: palette.ink, x: 93, y: 84, s: 70, sp: 70, r: 0, m: 'max-md:!left-auto max-md:-right-3 max-md:!top-auto max-md:bottom-[34px] max-md:!w-[44px]' },
+  { k: 'square', c: palette.lavender, x: -1, y: 52, s: 64, sp: -60, r: 180, m: 'max-md:!left-[22%] max-md:!top-auto max-md:bottom-[4px] max-md:!w-[32px]' },
 ] as const
 
 function Shape({ k, c }: { k: (typeof shapes)[number]['k']; c: string }) {
@@ -158,12 +158,12 @@ export function IdeaBank() {
     <section ref={root} id="banco-de-ideas" aria-labelledby="bank-title" className="relative isolate overflow-hidden bg-mint py-24 max-md:py-14 md:py-36">
       {/* Los enlaces antiguos a #participa siguen llegando aquí */}
       <span id="participa" className="absolute top-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 -z-10 max-md:hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         {shapes.map((s, i) => (
           <svg
             key={i}
             viewBox="0 0 100 100"
-            className="shape absolute"
+            className={`shape absolute ${s.m}`}
             style={{ left: `${s.x}%`, top: `${s.y}%`, width: `clamp(${s.s * 0.45}px, ${s.s / 12}vw, ${s.s}px)` }}
           >
             <Shape k={s.k} c={s.c} />
