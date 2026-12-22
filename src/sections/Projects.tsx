@@ -180,7 +180,7 @@ export function Projects() {
           <p className="max-w-[32ch] text-[16px] leading-snug text-paper/70">
             {projects.some((p) => p.sample)
               ? 'Aquí aparecerán los proyectos de Siete de Dos. Por ahora son tarjetas de ejemplo.'
-              : 'Proyectos que estamos construyendo juntos. Pulsa una tarjeta para verlo entero.'}
+              : 'En lo que andamos ahora. Pulsa una tarjeta para ver el proyecto entero.'}
           </p>
           <div className="flex items-center gap-4">
             <button

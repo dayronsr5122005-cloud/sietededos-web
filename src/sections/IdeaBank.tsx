@@ -1,10 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { gsap, MQ, prefersReducedMotion, useGsap } from '../lib/gsap'
-import { disciplines, site } from '../data/site'
+import { disciplines, palette, site } from '../data/site'
 import { ideaAsText, isIdeasBackendReady, submitIdea, type Idea } from '../lib/ideas'
 import { Button } from '../components/Button'
 import { Plus } from '../components/Icons'
-import { OPEN_IDEA_FORM } from './OpenSpace'
 
 const DRAFT_KEY = 'sietededos:borrador-idea'
 const empty: Idea = { name: '', email: '', discipline: '', description: '' }
@@ -13,10 +12,34 @@ type Status = 'idle' | 'sending' | 'sent' | 'not-configured' | 'error'
 const steps = [
   { t: 'Nos la cuentas', d: 'Una idea, una colaboración o una iniciativa. Grande o pequeña.', c: 'bg-sky' },
   { t: 'La leemos', d: 'La revisamos en grupo y te respondemos.', c: 'bg-sun' },
-  { t: 'La construimos juntos', d: 'Buscamos personas, recursos y espacio para hacerla realidad.', c: 'bg-rose' },
+  { t: 'La ponemos en marcha', d: 'Buscamos personas, recursos y espacio para hacerla realidad.', c: 'bg-rose' },
 ]
 
-const stackColors = ['bg-lavender', 'bg-mint', 'bg-sun', 'bg-rose']
+/** Formas geométricas: posición (%), tamaño, velocidad de scroll y giro. */
+const shapes = [
+  { k: 'circle', c: palette.teal, x: 91, y: 6, s: 130, sp: -120, r: 0 },
+  { k: 'half', c: palette.sun, x: 49, y: 5, s: 130, sp: 90, r: 120 },
+  { k: 'tri', c: palette.tangerine, x: 47, y: 80, s: 100, sp: -120, r: -90 },
+  { k: 'ring', c: palette.ink, x: 93, y: 84, s: 70, sp: 70, r: 0 },
+  { k: 'square', c: palette.lavender, x: -1, y: 52, s: 64, sp: -60, r: 180 },
+] as const
+
+function Shape({ k, c }: { k: (typeof shapes)[number]['k']; c: string }) {
+  switch (k) {
+    case 'circle':
+      return <circle cx="50" cy="50" r="48" fill={c} />
+    case 'half':
+      return <path d="M2 50a48 48 0 0 1 96 0Z" fill={c} />
+    case 'tri':
+      return <path d="M50 4 96 92H4Z" fill={c} />
+    case 'ring':
+      return <circle cx="50" cy="50" r="42" fill="none" stroke={c} strokeWidth="8" />
+    case 'square':
+      return <rect x="6" y="6" width="88" height="88" rx="10" fill={c} />
+  }
+}
+
+const stackColors = ['bg-lavender', 'bg-tangerine', 'bg-sun', 'bg-rose']
 
 function loadDraft(): Idea {
   try {
@@ -42,17 +65,18 @@ export function IdeaBank() {
     const q = gsap.utils.selector(root)
     const mm = gsap.matchMedia()
     mm.add(MQ.motion, () => {
+      q('.shape').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: -shapes[i].sp / 2, rotation: 0 },
+          { y: shapes[i].sp / 2, rotation: shapes[i].r, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 1 } },
+        )
+      })
+      gsap.from(q('.idea-title > span > span'), { yPercent: 130, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 70%' } })
       gsap.from(q('.bank-rise'), { y: 60, autoAlpha: 0, stagger: 0.1, duration: 1, scrollTrigger: { trigger: root.current, start: 'top 70%' } })
       gsap.from(q('.stack-card'), { y: 140, rotation: (i: number) => (i % 2 ? 14 : -12), autoAlpha: 0, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: q('.stack')[0], start: 'top 85%' } })
     })
   })
-
-  // El botón «Participa» de la sección anterior abre el formulario
-  useEffect(() => {
-    const openForm = () => setOpen(true)
-    window.addEventListener(OPEN_IDEA_FORM, openForm)
-    return () => window.removeEventListener(OPEN_IDEA_FORM, openForm)
-  }, [])
 
   // Animación de apertura del formulario
   useEffect(() => {
@@ -131,17 +155,33 @@ export function IdeaBank() {
     ) : null
 
   return (
-    <section ref={root} id="banco-de-ideas" aria-labelledby="bank-title" className="relative bg-paper py-24 max-md:py-14 md:py-36">
+    <section ref={root} id="banco-de-ideas" aria-labelledby="bank-title" className="relative isolate overflow-hidden bg-mint py-24 max-md:py-14 md:py-36">
+      {/* Los enlaces antiguos a #participa siguen llegando aquí */}
+      <span id="participa" className="absolute top-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 -z-10 max-md:hidden" aria-hidden="true">
+        {shapes.map((s, i) => (
+          <svg
+            key={i}
+            viewBox="0 0 100 100"
+            className="shape absolute"
+            style={{ left: `${s.x}%`, top: `${s.y}%`, width: `clamp(${s.s * 0.45}px, ${s.s / 12}vw, ${s.s}px)` }}
+          >
+            <Shape k={s.k} c={s.c} />
+          </svg>
+        ))}
+      </div>
       <div className="mx-auto grid max-w-[1240px] gap-14 px-5 max-md:gap-8 md:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <p className="bank-rise mb-5 inline-flex items-center gap-2 rounded-full bg-sun px-4 py-1.5 text-[14px] font-bold">
-            <span className="size-2 rounded-full bg-ink" aria-hidden="true" /> Propuestas abiertas
+            <span className="size-2 rounded-full bg-ink" aria-hidden="true" /> Banco de ideas
           </p>
-          <h2 id="bank-title" className="bank-rise display text-[clamp(44px,6vw,92px)] max-md:text-[40px]">
-            Banco <b className="block">de ideas</b>
+          <h2 id="bank-title" className="idea-title display text-[clamp(44px,6.4vw,96px)] !leading-[1.04] max-md:text-[44px]">
+            {/* El margen de abajo deja sitio al rabillo del «¿», que baja de la línea */}
+            <span className="-mb-[0.2em] block overflow-hidden pb-[0.24em]"><b className="block">¿Tienes</b></span>
+            <span className="block overflow-hidden pb-[0.05em]"><b className="block">una idea?</b></span>
           </h2>
           <p className="bank-rise mt-6 max-w-[40ch] text-[clamp(18px,1.5vw,21px)] leading-snug max-md:mt-4 max-md:text-[16px]">
-            Aquí guardamos las propuestas que pueden convertirse en el próximo proyecto de Siete de Dos.<span className="max-md:hidden"> No hace falta que esté terminada: una buena
+            Cuéntanosla: aquí guardamos las propuestas y colaboraciones que pueden ser el próximo proyecto de Siete de Dos.<span className="max-md:hidden"> No hace falta que esté terminada: una buena
             pregunta también es una idea.</span>
           </p>
           <ol className="bank-rise mt-10 grid gap-3 max-md:mt-6 max-md:gap-2">

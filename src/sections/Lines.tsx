@@ -88,7 +88,7 @@ export function Lines() {
         <div>
           <h2 id="lines-title" className="line-title display text-[clamp(40px,5vw,64px)] max-md:text-[34px]">
             <span className="block overflow-hidden"><span className="block">Nuestras</span></span>
-            <span className="block overflow-hidden"><b className="block">líneas de</b></span>
+            <span className="-mt-[0.2em] block overflow-hidden pt-[0.2em]"><b className="block">líneas de</b></span>
             <span className="block overflow-hidden"><b className="block">trabajo</b></span>
           </h2>
           <ArrowUpRight className="mt-4 size-9 rotate-90 max-md:hidden xl:rotate-0" />

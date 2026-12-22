@@ -37,7 +37,7 @@ export const site = {
 
 /**
  * Redes sociales. Rellena `url` con el enlace real (https://...).
- * Las que tengan la url vacía se muestran como «próximamente», sin enlace.
+ * Las que tengan la url vacía no se muestran.
  */
 export const socials: { label: string; url: string }[] = [
   { label: 'Instagram', url: '' },
@@ -46,21 +46,21 @@ export const socials: { label: string; url: string }[] = [
   { label: 'Vimeo', url: '' },
 ]
 
+/** ¿Hay correo o teléfono? Sin ninguno, la web no enseña «Contacto». */
+export const hasContact = () => !!(site.email || site.phone)
+
 /** Navegación principal: cada entrada apunta a un ancla de la portada. */
 export const nav = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'asociacion', label: 'La asociación' },
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'actualidad', label: 'Actualidad' },
-  { id: 'participa', label: 'Participa' },
+  { id: 'banco-de-ideas', label: 'Participa' },
 ] as const
 
 /** Navegación sin las secciones ocultas en `sections.ts`. */
 export const visibleNav = (): { id: string; label: string }[] =>
-  nav
-    // «Participa» lleva al banco de ideas si la banda «¿Tienes una idea?» está oculta
-    .map((n) => (n.id === 'participa' && !isSectionOn('participa') ? { ...n, id: 'banco-de-ideas' } : n))
-    .filter((n) => isSectionOn(n.id))
+  nav.filter((n) => isSectionOn(n.id))
 
 export const disciplines = [
   'Artes plásticas',

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, MQ, useGsap } from '../lib/gsap'
-import { marqueeWords, site, socials, visibleNav } from '../data/site'
+import { hasContact, marqueeWords, site, socials, visibleNav } from '../data/site'
 import { Marquee } from '../components/Marquee'
 import { Logo } from '../components/Logo'
 import { ArrowUpRight } from '../components/Icons'
@@ -24,6 +24,7 @@ export function Footer() {
     })
   })
 
+  const activeSocials = socials.filter((s) => s.url)
   const linkCls = 'inline-flex min-h-9 items-center gap-1.5 font-medium underline-offset-4 hover:underline'
 
   return (
@@ -36,8 +37,8 @@ export function Footer() {
         </h2>
         <div className="grid gap-12 max-sm:grid-cols-2 max-sm:gap-x-5 max-sm:gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="foot-col max-sm:col-span-2">
-            <p className="display text-[clamp(30px,3vw,44px)] max-sm:text-[28px]">
-              ¿Hablamos? <b className="block">Construyamos algo.</b>
+            <p className="display text-[clamp(30px,3vw,44px)] !leading-[1.04] max-sm:text-[28px]">
+              ¿Hablamos? <b className="block">Te leemos.</b>
             </p>
             <a
               href="#banco-de-ideas"
@@ -57,15 +58,10 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="#banco-de-ideas" className={linkCls}>
-                  Banco de ideas
-                </a>
-              </li>
             </ul>
           </nav>
           <div className="foot-col max-sm:col-span-2 max-sm:row-start-3">
-            <p className="mb-3 text-[13px] font-bold uppercase">Contacto</p>
+            <p className="mb-3 text-[13px] font-bold uppercase">{hasContact() ? 'Contacto' : 'Dónde estamos'}</p>
             <address className="text-[17px] not-italic leading-relaxed">
               {site.location}
               {site.email && (
@@ -96,24 +92,20 @@ export function Footer() {
               )}
             </address>
           </div>
-          <div className="foot-col">
-            <p className="mb-3 text-[13px] font-bold uppercase">Redes</p>
-            <ul className="text-[17px] max-sm:text-[16px]">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  {s.url ? (
+          {activeSocials.length > 0 && (
+            <div className="foot-col">
+              <p className="mb-3 text-[13px] font-bold uppercase">Redes</p>
+              <ul className="text-[17px] max-sm:text-[16px]">
+                {activeSocials.map((s) => (
+                  <li key={s.label}>
                     <a href={s.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
                       {s.label} <ArrowUpRight className="size-3.5" />
                     </a>
-                  ) : (
-                    <span className="inline-flex min-h-9 items-center gap-2 whitespace-nowrap text-ink/55 max-sm:gap-1">
-                      {s.label} <span className="text-[13px] max-sm:text-[11px]">· próximamente</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <p className="foot-logo mt-20 max-md:mt-12 text-center text-[clamp(64px,19.5vw,300px)] leading-[0.82]" aria-hidden="true">

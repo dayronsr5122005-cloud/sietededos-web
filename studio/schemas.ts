@@ -49,7 +49,6 @@ export const ajustes = defineType({
         seccion('asociacion', 'La asociación', '«¿Qué es Siete de Dos?», manifiesto, valores y mapa'),
         seccion('lineas', 'Líneas de trabajo', 'Los cuatro bloques de colores'),
         seccion('proyectos', 'Proyectos', 'La baraja de proyectos y sus páginas'),
-        seccion('participa', '¿Tienes una idea?', 'La banda verde con el botón Participa'),
         seccion('actualidad', 'Actualidad', 'Noticias, convocatorias, eventos…'),
       ],
     }),

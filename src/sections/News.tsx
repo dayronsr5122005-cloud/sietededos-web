@@ -19,6 +19,8 @@ export function News() {
   const list = useRef<HTMLUListElement>(null)
   const [filter, setFilter] = useState<NewsCategory | 'Todo'>('Todo')
   const [openId, setOpenId] = useState<string | null>(null)
+  // Solo se ofrecen los tipos que tienen alguna publicación
+  const used = categories.filter((c) => news.some((n) => n.category === c))
   const items = filter === 'Todo' ? news : news.filter((n) => n.category === filter)
   const hasSamples = items.some((n) => n.sample)
 
@@ -54,8 +56,9 @@ export function News() {
           </p>
         </div>
 
+        {used.length > 1 && (
         <div className="news-head mt-10 flex flex-wrap gap-2 max-md:-mx-5 max-md:mt-6 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-5 max-md:pb-1 max-md:[scrollbar-width:none]" role="group" aria-label="Filtrar por tipo">
-          {(['Todo', ...categories] as const).map((c) => (
+          {(['Todo', ...used] as const).map((c) => (
             <button
               key={c}
               type="button"
@@ -67,6 +70,7 @@ export function News() {
             </button>
           ))}
         </div>
+        )}
 
         {hasSamples && <p className="mt-6 text-[14px] text-ink/60">Las entradas marcadas como «ejemplo» muestran el formato; aún no son publicaciones reales.</p>}
 

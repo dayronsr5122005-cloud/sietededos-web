@@ -185,7 +185,7 @@ export function About() {
         <div className="isl-band mt-16 grid items-center gap-10 max-md:mt-12 max-md:gap-6 md:mt-20 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           <div>
             <p className="reveal-words display text-[clamp(30px,3.8vw,58px)] max-md:text-[26px]">
-              <Words parts={[{ b: 'Siete' }, 'de', { b: 'Dos' }, 'será, en buena medida, lo que sus participantes quieran construir juntos.']} />
+              <Words parts={[{ b: 'Siete' }, 'de', { b: 'Dos' }, 'será, en buena medida, lo que sus participantes quieran que sea.']} />
             </p>
             <p className="mt-6 max-w-[38ch] text-[17px] leading-snug max-md:mt-4 max-md:text-[16px]">
               Trabajamos desde <b>Fuerteventura</b>, abiertos a colaborar con personas y entidades de <b>todas las islas</b>.

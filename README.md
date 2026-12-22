@@ -74,7 +74,7 @@ Opciones sencillas: Formspree/Getform/Basin, una función serverless (Netlify, V
 
 ## Navegación
 
-Enrutado por hash, sin servidor: `#asociacion`, `#lineas`, `#proyectos`, `#participa`, `#banco-de-ideas`, `#actualidad`, `#contacto` son secciones de la portada; `#proyecto-<slug>` abre una página de proyecto; `#aviso-legal`, `#privacidad` y `#cookies` las páginas legales. Entre páginas hay una transición de bandas de color.
+Enrutado por hash, sin servidor: `#asociacion`, `#lineas`, `#proyectos`, `#banco-de-ideas` (y `#participa`, que lleva al mismo sitio), `#actualidad`, `#contacto` son secciones de la portada; `#proyecto-<slug>` abre una página de proyecto; `#aviso-legal`, `#privacidad` y `#cookies` las páginas legales. Entre páginas hay una transición de bandas de color.
 
 ## Animaciones
 

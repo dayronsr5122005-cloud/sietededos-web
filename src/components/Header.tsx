@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { visibleNav } from '../data/site'
+import { hasContact, visibleNav } from '../data/site'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { Logo } from './Logo'
 import { ArrowUpRight, Close, Menu } from './Icons'
@@ -110,13 +110,15 @@ export function Header({ onHome }: Props) {
           </nav>
           <div className="flex items-center gap-3">
             <MotionToggle className="hidden md:inline-flex" />
-            <a
-              href="#contacto"
-              className="hidden min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-paper transition-colors hover:bg-ink/80 sm:inline-flex"
-              data-cursor="big"
-            >
-              Contacto <ArrowUpRight />
-            </a>
+            {hasContact() && (
+              <a
+                href="#contacto"
+                className="hidden min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-[15px] font-semibold text-paper transition-colors hover:bg-ink/80 sm:inline-flex"
+                data-cursor="big"
+              >
+                Contacto <ArrowUpRight />
+              </a>
+            )}
             <button
               ref={toggleRef}
               type="button"
@@ -144,7 +146,7 @@ export function Header({ onHome }: Props) {
         <nav aria-label="Menú móvil" className="flex flex-1 flex-col">
           {/* Cada enlace es su propia franja de color, todas del mismo alto */}
           <ul className="flex flex-1 flex-col">
-            {[...visibleNav(), { id: 'contacto', label: 'Contacto' }].map((n, i) => (
+            {[...visibleNav(), ...(hasContact() ? [{ id: 'contacto', label: 'Contacto' }] : [])].map((n, i) => (
               <li key={n.id} className={`menu-band flex min-h-16 flex-1 ${menuColors[i % menuColors.length]}`}>
                 <a
                   href={`#${n.id}`}

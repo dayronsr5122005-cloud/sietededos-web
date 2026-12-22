@@ -14,8 +14,6 @@ export const sections = {
   lineas: true,
   /** Baraja de proyectos y páginas de cada proyecto */
   proyectos: true,
-  /** Banda «¿Tienes una idea?» */
-  participa: true,
   /** Noticias, convocatorias, eventos… */
   actualidad: true,
 }
@@ -27,7 +25,6 @@ const byId: Record<string, SectionKey> = {
   asociacion: 'asociacion',
   lineas: 'lineas',
   proyectos: 'proyectos',
-  participa: 'participa',
   actualidad: 'actualidad',
 }
 
